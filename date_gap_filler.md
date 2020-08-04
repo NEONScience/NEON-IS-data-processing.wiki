@@ -16,4 +16,6 @@ pachctl create pipeline -f ~/GitHub/NEON-IS-data-processing/pipe/location_loader
 pachctl create pipeline -f ~/GitHub/NEON-IS-data-processing/pipe/location_loader/location_active_dates.json
 ```
 
+`location loader` is fed by a cron process, so nothing may happen until that cron tab runs?
+
 
