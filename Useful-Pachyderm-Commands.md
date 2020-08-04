@@ -1,3 +1,11 @@
+## Show only your jobs/pipeline/repos
+You can pipe the jobs/pipeline/repos output thru grep, like so: 
+
+```
+pachctl list pipeline|grep "SENSOR"
+```
+
+
 ## Look at logs
 
 Logs will only be written out for pipelines that have the standby option set to false in the pipeline's JSON file (`"standby":false,`). Change this value from `true` as needed, the update your pipeline with:  
