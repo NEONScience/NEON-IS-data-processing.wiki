@@ -17,7 +17,7 @@ For pachd1 work **do not** try to standup the pipelines that would create those 
 ## Copying files 
 _There are a ton of files in the `location_active_dates` repo on pachd2_. We do not want to copy all of these over. 
 
-We need to figure out what active location files we want to pull into pachd1 from pachd2. In pachd1, list the files in your 
+We need to figure out what active location files we want to pull into pachd1 from pachd2. In pachd1, list the files in your [SENSOR]_merge_data_by_location repo:
 
 ```
 # List the CFGLOCs for 2019-01-01
