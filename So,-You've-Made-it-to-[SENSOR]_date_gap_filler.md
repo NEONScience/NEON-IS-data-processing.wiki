@@ -48,6 +48,7 @@ Next, use the script below, modified to your sensor. The script is for the li191
 
 ```
 #### Example script, for moving specific CFGLOC files for the li191r in the location_active_dates step of pipeline dev
+# Author: Robert Lee, 2020-08-05
 # I love pipes. Lets use them.
 library(magrittr)
 
