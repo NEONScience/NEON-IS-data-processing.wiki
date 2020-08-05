@@ -40,19 +40,45 @@ NAME                            TYPE SIZE
 /li191r/2019/01/01/CFGLOC113584 dir  1.537MiB 
 ```
 
-These are the files we want to copy. Make note of the CFGLOCs (save them in a text file for your future reference)
+These are the files we want to copy. Frankly, doing this via the terminal is a pain. Moving specific files can be scripted in R (see below).
 
-Start by making a directory for your sensor in the `/scratch/pfs/location_active_dates/` on the som server:
+First, you want to get the functions listed [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm) into your R environment.
+
+Next, use the script below, modified to your sensor. The script is for the li191r; simply find/replacing on 'li191r' may be enough to get your script running.
+
 ```
-mkdir /scratch/pfs/location_active_dates/[SENSOR]
+#### Example script, for moving specific CFGLOC files for the li191r in the location_active_dates step of pipeline dev
+# I love pipes. Lets use them.
+library(magrittr)
+
+# Go to pachd1
+setActiveContext("pachd1")
+
+# Extract the CFGLOCs found in the li191r_merge_data_by_location repo, for 2019-01
+neededCFGs=listPachFiles(repo = "li191r_merge_data_by_location", subDir = "/li191r/2019/01/**") %>%
+  stringr::str_extract(pattern = "CFGLOC[0-9]{6}") %>%
+  unlist() %>%
+  unique()
+
+# Switch to pachd2
+setActiveContext("pachd2")
+
+# List the files in location_active_dates for my sensor, 2019-01, THEN subset to only files that match neededCFGLOCs
+neededFiles=listPachFiles(repo = "location_active_dates", subDir = "/li191r/2019/01/**") %>%
+  .[grepl(pattern = paste0(neededCFGs, collapse = "|"), x=.)] #This bit subsets
+
+# copy those files over to /scratch/pfs/location_active_dates/ on the som
+getPachFiles(repo = "location_active_dates", pachFiles = neededFiles, somDirectory = "/scratch/pfs/location_active_dates/")
+
+# Switch back to pachd1
+setActiveContext("pachd1")
+
+#system('pachctl create repo location_active_dates')
+
+# put the SOM server files in the repo
+putPachFiles(repo = "location_active_dates", somDirectory = "/scratch/pfs/location_active_dates/")
+
+# OPTIONAL - Check out if it went OK
+listPachFiles(repo = "location_active_dates", subDir = "/**")
+
 ```
-
-Next, move over to pachd2:  
-1. `vim ~/.pachyderm/config.json`
-1. `I` to enter insert mode, and make sure `pachd2` is the active context  
-1. `esc` and `:wq` to write changes and close vim  
-
-
-
-
-
