@@ -26,6 +26,8 @@ copy the job ID, and use it in the following:
 
 If nothing prints nothing was logged. This could mean things are fine, or you didn't do `"standby":false,`.
 
+**REMEMBER!**: Set standby to true after you are done!
+
 ## Look at what your pipeline is doing
 using `pachctl inspect pipeline <your_pipeline_name>` lets you see what happened in your pipeline, how it was configured, and sometimes why it failed.  
 _From Cove:_ Failure reasons are only printed if the docker container for your pipeline doesn't initialize. If nothing prints there look at the job logs for the pipeline.
