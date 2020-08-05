@@ -14,7 +14,7 @@ Note that `[SENSOR]_merge_data_by_location` should be stood up before we get to 
 
 For pachd1 work **do not** try to standup the pipelines that would create those repos. Instead, we're going to copy files over from pachd2 to pachd1. 
 
-## Copying files 
+## Copying location_active_dates files 
 _There are a ton of files in the `location_active_dates` repo on pachd2_. We do not want to copy all of these over. 
 
 We need to figure out what active location files we want to pull into pachd1 from pachd2. In pachd1, list the files in your [SENSOR]_merge_data_by_location repo:
@@ -95,16 +95,33 @@ Within the empty files repo, the structure is very simple (Hierarchical view):
       |
       +- /data/
       |   |
-      |   +[SENSOR].location_year-month-day.parquet
+      |   +[SENSOR]_location_year-month-day.parquet
       |
       +- /flags/
       |   |
-      |   +[SENSOR].location_year-month-day.parquet
+      |   +[SENSOR]_location_year-month-day.parquet
       | 
       +- /uncertainty_data/
+      |   |
+      |   +[SENSOR]_location_year-month-day.parquet
+      |
+      +- /uncertainty_coef/
           |
-          +[SENSOR].location_year-month-day.parquet
+          +[SENSOR]_location_year-month-day.parquet
 
 ```
 
-There should be a file for the data, flags, and uncertainty data (if applicable), each containing one template `.parquet` file. Note the file names.
+There should be a file for the data, flags, uncertainty data (if applicable), and uncertainty coef (if applicable), each containing one template `.parquet` file. Note the file names--the year/month/day in the filename are populated with real dates as needed in the output of the pipeline.
+
+To see what files you need in your empty_files/[SENSOR]/ directory, do:
+```
+pachctl list files [SENSOR]_merge_data_by_location@master:/[SENSOR]/2019/01/01/*
+```
+
+Which will display the subdirectories needed in your empty_files/SENSOR/ directory. 
+
+Go ahead and make a file for your sensor on the som: `mkdir /scratch/pfs/empty_files/[SENSOR]`
+
+
+`dataEmpty = NEONprocIS.base::def.read.parq(/scratch/pfs/empty_files/)`
+
