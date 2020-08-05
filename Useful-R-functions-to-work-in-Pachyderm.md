@@ -32,15 +32,16 @@ setActiveContext=function(context){
 }
 
 #------------------------------------------------------------------------------
-# list all the files in a repo, at a given subdirectory in the repo. 
+# list all the files in a repo, at a given subdirectory in the repo.
 # repo - the pachyderm repo of interest
 # subDir - accepts literal file paths, or the recursive "/**" option to list all
 
 listPachFiles=function(repo, subDir){
   library(magrittr)
   foundFiles=system(command = paste0('pachctl list file ', repo, '@master:', subDir), intern = T) %>%
-   .[!grepl(pattern = "NAME", x = .)] %>%
-    gsub(pattern = " file [0-9]*[aA-zZ]{1,} ", replacement = "")
+    .[!grepl(pattern = "NAME", x = .)] %>%
+    gsub(pattern = " file [0-9.]*[aA-zZ]{1,} ", replacement = "") %>%
+    trimws()
 
   if(length(foundFiles)>0){
     return(foundFiles)
@@ -56,7 +57,7 @@ listPachFiles=function(repo, subDir){
 # somDirectory - where files will be stored. The file paths in pachFiles will be used below the directory you specify here.
 
 getPachFiles=function(repo, pachFiles, somDirectory){
-# Loop thru files
+  # Loop thru files
   for(i in 1:length(pachFiles)){
     getCmd=paste0('pachctl get file -r ', repo, '@master:', pachFiles[i],' -o ', paste0(somDirectory, "/", pachFiles[i]))
     system(command = getCmd)
@@ -69,7 +70,8 @@ getPachFiles=function(repo, pachFiles, somDirectory){
 # somDirectory - where files will be stored. The file structure within this directory will be directly copied to the repo.
 
 putPachFiles=function(repo,  somDirectory){
-    getCmd=paste0('pachctl put file -r ', repo, '@master:/ -f ', somDirectory)
-    system(command = getCmd)
+  getCmd=paste0('pachctl put file -r ', repo, '@master:/ -f ', somDirectory)
+  system(command = getCmd)
 }
+
 ```
