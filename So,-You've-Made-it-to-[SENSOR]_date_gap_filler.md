@@ -97,19 +97,19 @@ Within the empty files repo, the structure is very simple (Hierarchical view):
       |
       +- /flags/
       |   |
-      |   +[SENSOR]_location_year-month-day.parquet
+      |   +[SENSOR]_location_year-month-day_flagsCal.parquet
       | 
       +- /uncertainty_data/
       |   |
-      |   +[SENSOR]_location_year-month-day.parquet
+      |   +[SENSOR]_location_year-month-day_uncertaintyData.parquet
       |
       +- /uncertainty_coef/
           |
-          +[SENSOR]_location_year-month-day.parquet
+          +[SENSOR]_location_year-month-day_uncertaintyCoef.json
 
 ```
 
-There should be a file for the data, flags, uncertainty data (if applicable), and uncertainty coef (if applicable), each containing one template `.parquet` file. Note the file names--the year/month/day in the filename are populated with real dates as needed in the output of the pipeline.
+There should be a file for the data, flags, uncertainty data (if applicable), and uncertainty coef (if applicable), each containing one template `.parquet` or `.json` file. Note the file names--the year/month/day in the filename are populated with real dates as needed in the output of the pipeline.
 
 To see what files you need in your empty_files/[SENSOR]/ directory, do:
 ```
@@ -120,6 +120,91 @@ Which will display the subdirectories needed in your empty_files/SENSOR/ directo
 
 Go ahead and make a file for your sensor on the som: `mkdir /scratch/pfs/empty_files/[SENSOR]`
 
+The 'easiest' way to make your files is to go and grab a data file from pachd1 for data, flags, calibration_coef, etc..., move it to the som, remove all data, write the files to the som, then move it to the empty_files repo, and repeat for all files. Obviously, this is no fun, so follow this script (again, you'll need to use the functions from [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm)):
+```
+#### Example script, for moving some data files for the li191r to the som, turning them into empty files, and putting back in pachd1
+# Author: Robert Lee, 2020-08-05
 
-`dataEmpty = NEONprocIS.base::def.read.parq(/scratch/pfs/empty_files/)`
+# I love pipes. Lets use them.
+library(magrittr)
+
+# Go to pachd1
+setActiveContext("pachd1")
+
+latestPipelineFiles=listPachFiles(repo = "li191r_merge_data_by_location", subDir = "li191r/2019/01/01/*/*")
+
+#
+dirsNeeded= latestPipelineFiles %>%
+  stringr::str_extract(pattern = "/CFGLOC[0-9]{6}/[a-z_]{1,}/") %>%
+  gsub(pattern = "CFGLOC[0-9]{6}|/", replacement = "") %>%
+  unique()
+
+#
+filesNeeded=c()
+for(dir in dirsNeeded){
+  files = latestPipelineFiles %>%
+    stringr::str_extract(pattern = paste0("[aA-zZ_0-9-/]{1,}/", dir, "/[aA-zZ_0-9-]{1,}.[a-z]{1,}$")) %>%
+    unlist() %>%
+    na.omit() %>%
+    as.character()
+
+  if(length(files)>0){
+    filesNeeded=c(filesNeeded, files[1])
+  }
+}
+
+
+getPachFiles(repo = "li191r_merge_data_by_location", pachFiles = filesNeeded, somDirectory = "/scratch/pfs/empty_files/")
+
+
+# Loop thru the files we pulled down to som
+for(file in dir("/scratch/pfs/empty_files/li191r/", recursive=T, full.names=T)){
+
+  # We need to make a new directory for our empty files, what is the name?
+  newDir=file %>%
+    stringr::str_extract(pattern = "/CFGLOC[0-9]{6}/[a-z_]{1,}/") %>%
+    gsub(pattern = "CFGLOC[0-9]{6}|/", replacement = "")
+
+  # some empty files need special stuff on the end. decide here
+  if(newDir=="flags"){
+    appendName="_flagsCal"
+  }else if(newDir=="uncertainty_data"){
+    appendName="_uncertaintyData"
+  }else if(newDir=="uncertainty_coef"){
+    appendName="_uncertaintyCoef"
+  }else if(newDir=="location"){
+    appendName="_location"
+  }else{
+    appendName=""
+  }
+
+  # Where will our new empty file live? Build directory path
+  emptyDir=paste0("/scratch/pfs/empty_files/li191r/", newDir)
+
+  # Make the directory, if needed
+  if(!dir.exists(paths = emptyDir)){
+    dir.create(paste0("/scratch/pfs/empty_files/li191r/", newDir))
+  }
+
+  # handle file types differently. Parquet: read in the file, save only columns. JSON: save '{}' out, apparently.
+  if(grepl(pattern = "parquet", x = file)){
+    actualData = NEONprocIS.base::def.read.parq(file)
+    emptyData=actualData[-c(1:nrow(actualData)),]
+
+    NEONprocIS.base::def.wrte.parq(data = emptyData, NameFile = paste0(emptyDir, "/li191r_location_year-month-day", appendName, ".parquet"))
+  }else if(grepl(pattern = "json", x = file)){
+    writeLines(text="{}", con =  paste0(emptyDir, "/li191r_location_year-month-day", appendName, ".json"))
+  }
+}
+
+# clean out our bad file structures, before moving
+system("rm -R /scratch/pfs/empty_files/li191r/2019/")
+
+# move our new files over. Currently this moves all of the stuff in
+putPachFiles(repo="empty_files", pachDir = "li191r", somDirectory = "/scratch/pfs/empty_files/li191r")
+
+# OPTIONAL - Check out if it went OK
+listPachFiles(repo = "empty_files", subDir = "/**")
+
+```
 
