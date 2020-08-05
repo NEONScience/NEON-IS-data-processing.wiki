@@ -122,24 +122,25 @@ Go ahead and make a file for your sensor on the som: `mkdir /scratch/pfs/empty_f
 
 The 'easiest' way to make your files is to go and grab a data file from pachd1 for data, flags, calibration_coef, etc..., move it to the som, remove all data, write the files to the som, then move it to the empty_files repo, and repeat for all files. Obviously, this is no fun, so follow this script (again, you'll need to use the functions from [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm)):
 ```
-#### Example script, for moving some data files for the li191r to the som, turning them into empty files, and putting back in pachd1
+#### Example script, for moving specific CFGLOC files for the li191r in the location_active_dates step of pipeline dev
 # Author: Robert Lee, 2020-08-05
-
 # I love pipes. Lets use them.
 library(magrittr)
 
 # Go to pachd1
 setActiveContext("pachd1")
 
+# List all data files from the last pipeline step
 latestPipelineFiles=listPachFiles(repo = "li191r_merge_data_by_location", subDir = "li191r/2019/01/01/*/*")
 
-#
+# Lets parse the directories in our pachd1 data, since we need on file per directory here
 dirsNeeded= latestPipelineFiles %>%
   stringr::str_extract(pattern = "/CFGLOC[0-9]{6}/[a-z_]{1,}/") %>%
   gsub(pattern = "CFGLOC[0-9]{6}|/", replacement = "") %>%
   unique()
 
-#
+# make a list of data files, one per directoory type. 
+# We'll copy them to the som and use these files to make our empty files, 
 filesNeeded=c()
 for(dir in dirsNeeded){
   files = latestPipelineFiles %>%
@@ -153,7 +154,7 @@ for(dir in dirsNeeded){
   }
 }
 
-
+# copy our data files over to the som
 getPachFiles(repo = "li191r_merge_data_by_location", pachFiles = filesNeeded, somDirectory = "/scratch/pfs/empty_files/")
 
 
@@ -207,4 +208,7 @@ putPachFiles(repo="empty_files", pachDir = "li191r", somDirectory = "/scratch/pf
 listPachFiles(repo = "empty_files", subDir = "/**")
 
 ```
+**REMEMBER**, this script is for the li191r. Use your own sensor.
 
+### Stand up the last pipeline piece.
+Do it.
