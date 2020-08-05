@@ -23,7 +23,7 @@ We need to figure out what active location files we want to pull into pachd1 fro
 # List the CFGLOCs for 2019-01-01
 pachctl list file [SENSOR]_merge_data_by_location@master:/[SENSOR]/2019/01/01
 ```
-A list of files, named as configured location IDs, will be shown (if your pipeline has been running correctly):
+A list of files, named as configured location IDs, will be shown (if your pipeline has been running correctly). Here, the CFGLOCs for the li191r are shown. **Your sensor will have different CFGLOCs, do not use these IDs**.
 ```
 NAME                            TYPE SIZE     
 /li191r/2019/01/01/CFGLOC100218 dir  2.291MiB 
@@ -40,12 +40,15 @@ NAME                            TYPE SIZE
 /li191r/2019/01/01/CFGLOC113584 dir  1.537MiB 
 ```
 
-These are the files we want to copy.
+These are the files we want to copy. Make note of the CFGLOCs (save them in a text file for your future reference)
 
+Start by making a directory for your sensor in the `/scratch/pfs/location_active_dates/` on the som server:
+```
+mkdir /scratch/pfs/location_active_dates/[SENSOR]
+```
 
-
-Move over to pachd2:  
-1. `vim ~./pachyderm/config.json`
+Next, move over to pachd2:  
+1. `vim ~/.pachyderm/config.json`
 1. `I` to enter insert mode, and make sure `pachd2` is the active context  
 1. `esc` and `:wq` to write changes and close vim  
 
