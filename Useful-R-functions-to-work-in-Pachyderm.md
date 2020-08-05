@@ -69,9 +69,14 @@ getPachFiles=function(repo, pachFiles, somDirectory){
 # repo - the pachyderm repo of interest, where files will go.
 # somDirectory - where files will be stored. The file structure within this directory will be directly copied to the repo.
 
-putPachFiles=function(repo,  somDirectory){
+putPachFiles=function(repo, pachDir=NULL, somDirectory){
+  if(is.null(pachDir)){
   getCmd=paste0('pachctl put file -r ', repo, '@master:/ -f ', somDirectory)
+  }else{
+    getCmd=paste0('pachctl put file -r ', repo, '@master:/', pachDir, ' -f ', somDirectory)
+  }
   system(command = getCmd)
 }
+
 
 ```
