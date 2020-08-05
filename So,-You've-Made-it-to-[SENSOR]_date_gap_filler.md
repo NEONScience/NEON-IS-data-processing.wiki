@@ -74,8 +74,6 @@ getPachFiles(repo = "location_active_dates", pachFiles = neededFiles, somDirecto
 # Switch back to pachd1
 setActiveContext("pachd1")
 
-#system('pachctl create repo location_active_dates')
-
 # put the SOM server files in the repo
 putPachFiles(repo = "location_active_dates", somDirectory = "/scratch/pfs/location_active_dates/")
 
