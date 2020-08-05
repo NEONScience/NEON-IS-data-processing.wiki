@@ -83,3 +83,28 @@ putPachFiles(repo = "location_active_dates", somDirectory = "/scratch/pfs/locati
 listPachFiles(repo = "location_active_dates", subDir = "/**")
 
 ```
+
+### empty_files
+empty_files are templates for the pipeline to use when there is no data. They are _empty files_ (who knew?) with the columns you need in your output data. The pipeline will use the file to generate a table of all NAs that is in the correct format for future pipeline components to use. 
+
+Within the empty files repo, the structure is very simple (Hierarchical view):
+```
+/empty_files
+  |
+  +- /[SENSOR]
+      |
+      +- /data/
+      |   |
+      |   +[SENSOR].location_year-month-day.parquet
+      |
+      +- /flags/
+      |   |
+      |   +[SENSOR].location_year-month-day.parquet
+      | 
+      +- /uncertainty_data/
+          |
+          +[SENSOR].location_year-month-day.parquet
+
+```
+
+There should be a file for the data, flags, and uncertainty data (if applicable), each containing one template `.parquet` file. Note the file names.
