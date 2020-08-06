@@ -1,4 +1,3 @@
-# _Whoo boy. Here we go._
 
 
 The `[SENSOR]_date_gap_filter` pipeline is fed by three repos:
