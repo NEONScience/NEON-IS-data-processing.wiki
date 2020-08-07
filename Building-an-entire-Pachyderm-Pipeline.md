@@ -219,4 +219,23 @@ Essentially, you’re going to repeat some of the steps from above, but with a n
    * `pachctl list file [SENSOR]_location_filter@master:/**`
       * EXAMPLE: `pachctl list file pqs1_location_filter@master:/pqs1/**`
 
-### **STEP 9: Create Your Calibrated Location Filter Pipeline:**
+### **STEP 9: Create Your Structure By Repo Pipeline:**
+
+**Using RStudio**
+
+1. Open the _prt_structure_repo_by_location.json_ file from _~/R/NEON-IS-data-processing/pipe/prt_
+2. Save the file to your sensor’s directory, e.g., _NEON-IS-data-processing/pipe/[SENSOR]/[SENSOR]_ structure_repo_by_location.json_
+3. Change the following:
+   * “name:” `“[SENSOR]_structure_repo_by_location”`
+   * The “repo” field under DIR_IN Field should be: `“[SENSOR]_location_filter”`
+   * The glob pattern in the “pfs” field should be: `"/[SENSOR]/*/*/*/"`
+4. Save the file
+
+**Using MobaXTerm**
+
+5. Create the pipeline in MobaXterm:
+   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_ structure_repo_by_location.json `
+      * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_structure_repo_by_location.json`
+6.  Wait about a minute and then check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty
+   * `pachctl list file [SENSOR]_location_filter@master:/**`
+      * EXAMPLE: `pachctl list file pqs1_structure_repo_by_location@master:/pqs1/**`
