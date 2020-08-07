@@ -234,8 +234,29 @@ Essentially, you’re going to repeat some of the steps from above, but with a n
 **Using MobaXTerm**
 
 5. Create the pipeline in MobaXterm:
-   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_ structure_repo_by_location.json `
+   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_structure_repo_by_location.json `
       * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_structure_repo_by_location.json`
 6.  Wait about a minute and then check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty
    * `pachctl list file [SENSOR]_location_filter@master:/**`
       * EXAMPLE: `pachctl list file pqs1_structure_repo_by_location@master:/pqs1/**`
+
+### **STEP 10: Create Your Merge Data By Location Pipeline:**
+
+**Using RStudio**
+
+1. Open the _prt_merge_data_by_location.json_ file from _~/R/NEON-IS-data-processing/pipe/prt_
+2. Save the file to your sensor’s directory, e.g., _NEON-IS-data-processing/pipe/[SENSOR]/[SENSOR]_ merge_data_by_location.json_
+3. Make sure you have the following parameters set in the file:
+   * The "name” field should be set to: `“[SENSOR]_merge_data_by_location”`
+   * The “repo” field within the DIR_IN section should be: `“[SENSOR]_location_filter”`
+   * Make sure the glob pattern in the “pfs” field contains: `"/[SENSOR]/*/*/*"`
+4. Save the file
+
+**Using MobaXTerm** 
+5. Create the pipeline in MobaXterm:
+   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_ structure_repo_by_location.json `
+      * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_structure_repo_by_location.json`
+6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.  Follow the same `list file` command shown in Step 9, but edit the command to include the merge_data_by_location file
+
+TO BE CONTINUED...
+
