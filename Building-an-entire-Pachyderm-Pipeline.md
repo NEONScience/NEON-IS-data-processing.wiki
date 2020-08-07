@@ -115,4 +115,108 @@ First, navigate to the NEON-Science-avro-schema repo (https://github.com/NEONSci
 4. next, save the file and push to the Master branch of the NEON-Science-avro_schema repo
 5. Put the file onto the Server:
    * `pachctl put file -o avro_schemas@master:/dp0p/[SENSOR]_calibrated.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/[SENSOR]_calibrated.avsc` 
-      * `EXAMPLE: pachctl put file -o avro_schemas@master:/dp0p/pqs1_calibrated.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/pqs1_calibrated.avsc` 
+      * `EXAMPLE: pachctl put file -o avro_schemas@master:/dp0p/pqs1_calibrated.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/pqs1_calibrated.avsc`
+
+### **STEP 5: Create Your Flagging Avro Schema File**
+
+If your sensor outputs a single data product stream, e.g., the pqs1, you will not have to create a sensor-specific [SENSOR]_flags_calibration.avsc file and you can move onto making your calibration_group pipeline. If, however, your sensor outputs multiple streams, you will need to make a sensor-specific avro schema.  To do this, start by copying over a preexisting sensor-specific flags_calibration file.  At the time of this writing, one exists for the HMP155 (thanks Ed!). 
+
+**Using RStudio**
+
+1. Open the flags_calibration_hmp155.avsc file from the NEON-IS-avro-schemas/dp0p directory.  We’ll use this file as a template.  There are two things to notice in this file. First, there are multiple flag types listed within the individual “name” fields, e.g., Relative_humidityValidCalQF, temperatureValidCalQF.
+2. Fill in your file with the applicable flags.  Make sure you include all applicable flag-types for each data stream coming out of the sensor.  These include, but are not limit to, ValidCalQF and SuspectCalQF flags.  Make sure that these flags are initialized in this exact order within your [SENSOR]_flags_calibration.avsc file.  If they are not in this order you may run into issues. See the details for “FileSchmQf=value” in NEON-IS-data_processing/flow/flow.cal.conv.R for more information. 
+3. Save the file
+4. Put the file onto the Pachyderm Server:
+   * pachctl put file -o avro_schemas@master:/dp0p/[SENSOR]_flags_calibration.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/[SENSOR]_flags_calibration.avsc 
+
+By this point your Avro Schema files are created and put into the pachyderm environment.  Your next step is to create your Calibration Conversion Pipeline.
+
+### **STEP 6: Create Your Calibration Conversion Pipeline:**
+
+**Using RStudio**
+
+1. Open an existing calibration_conversion pipeline, e.g., _NEON-IS-data-processing/pipe/prt/prt_calibration_conversion.json, in R Studio_.
+2. Save the file to your sensor’s directory, e.g., _NEON-IS-data-processing/pipe/[SENSOR]/[SENSOR]_calibration_conversion.json_
+3. Make the following changes within the .json file:
+   * Change the “name” field to `“[SENSOR]_calibration_conversion”`
+   * Change the information in the “cmd” section to reflect information applicable to your sensor. The main thing(s) to change here are the “TermConv”, “TermQf”, “TermUcrt”, and “FuncUcrt” parameters.  _Below are examples for 3 different sensor-types, PRT, pqs1, and the HMP155:_
+
+**PRT**
+
+* `"TermConv=resistance"`
+* `"TermQF=resistance"`
+* `"TermUcrt=resistance(R)"`
+* `"FuncUcrt=resistance:def.ucrt.meas.cnst"`
+
+**PQS1**
+
+* `"TermConv=voltage"`
+* `"TermQF=voltage"`
+* `"TermUcrt=voltage(V)"`
+* `"FuncUcrt=voltage:def.ucrt.meas.cnst"`
+
+**HMP155**
+
+* `"TermConv=temperature|relative_humidity|dew_point"`
+* `"TermQF=temperature|relative_humidity|dew_point"`
+* `"TermUcrt=temperature|relative_humidity|dew_point"`
+* `"FuncUcrt=temperature:def.ucrt.meas.cnst|relative_humidity:def.ucrt.meas.cnst|dew_point:def.ucrt.meas.cnst"`
+
+4. In the first “pfs” section, change the “repo” field to: `“[SENSOR]_calibration_filter”`
+5. In the second “pfs” field, change the “glob” field to: `“[SENSOR]_calibrated.avsc"`
+6. If your sensor has multiple output streams, change the “glob” field in the third “pfs” field to: `“[SENSOR]_flags_calibration.avsc”`.  **If your sensor only outputs one stream, you do not need to change anything here.**
+7. Similar to above, if your sensor contains any additional uncertainty components, please add these to the fourth “pfs” field.
+8. Save the file
+
+**Using MobaXTerm**
+
+9. Create your calibration_conversion_pipeline:
+   * `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/[SENSOR] /[SENSOR]_calibration_filter.json`
+      * `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_calibration_connversion.json`
+
+### **STEP 7: Create Your Calibrated Location Group Pipeline:**
+
+Essentially, you’re going to repeat some of the steps from above, but with a new pipeline.
+
+**Using RStudio**
+
+1. Open the prt_calibrated_location_group.json file from _~/R/NEON-IS-data-processing/pipe/prt_
+2. Save the file to your sensor’s directory, e.g., _NEON-IS-data-processing/pipe/[SENSOR]/[SENSOR]_calibrated_location_group.json_
+3. Change the denoted fields to match the following:
+   * “name”:  `“[SENSOR]_calibrated_location_group”`
+   * Make sure the glob pattern in the first “pfs” section contains: `"/[SENSOR]/*/*/*"`
+   * The “repo” field under CALIBRATED_PATH Field should have: `“[SENSOR]_calibration_conversion”`
+   * The “glob” pattern of the “location_asset” should have: `“/[SENSOR]/(*)”`
+4. Save the file
+
+**Using MobaXTerm**
+
+5. Create the pipeline in MobaXterm:
+   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_calibrated_location_group.json `
+      * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_calibrated_location_group.json`
+6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.
+   * `pachctl list file [SENSOR]_calibrated_location_group@master:/**`
+      * EXAMPLE: `pachctl list file pqs1_calibrated_location_group@master:/pqs1/**`
+
+### **STEP 8: Create Your Calibrated Location Filter Pipeline:**
+
+**Using RStudio**
+
+1. Open the _prt_location_filter.json_ file from _~/R/NEON-IS-data-processing/pipe/prt_
+2. Save the file to your sensor’s directory, e.g., _NEON-IS-data-processing/pipe/[SENSOR]/[SENSOR]_location_filter.json_
+3. Change the following fields within the file:
+   * “name”: `“[SENSOR]_location_filter”`
+   * Set the “repo” field within the DIR_IN Section to: `“[SENSOR]_calibration_conversion”`
+   * Make sure the glob pattern in the “pfs” field contain: `"/[SENSOR]/*/*/*"`
+4. Save the file
+
+**Using MobaXTerm** 
+
+5. Create the pipeline in MobaXterm:
+   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_location_filter.json `
+      * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_location_filter.json`
+6. Wait about a minute and then check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty
+   * `pachctl list file [SENSOR]_location_filter@master:/**`
+      * EXAMPLE: `pachctl list file pqs1_location_filter@master:/pqs1/**`
+
+### **STEP 9: Create Your Calibrated Location Filter Pipeline:**
