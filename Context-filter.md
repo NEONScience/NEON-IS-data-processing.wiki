@@ -1,6 +1,8 @@
 # What are we doing
 
-This step represents a switch in a pipeline's data from organizing the L0 data to generating the flagged, filtered, and aggregated L1 data. As part of this change, we will be moving away from using the sensor name (e.g. prt) to using a 'data product' name (e.g. tempSoil). We're also going to be using English descriptors for where these data are measured (e.g. 'soil' or 'tower')
+This step represents a switch in a pipeline's data from organizing the L0 data to generating the flagged, filtered, and aggregated L1 data. As part of this change, we will be moving away from using the sensor name (e.g. prt) to using a 'data product' name (e.g. tempSoil). We're also going to be using English descriptors for where these data are measured (e.g. 'soil' or 'tower').
+
+Essentially, this lets us create multiple data products (e.g. soil temperature, single aspirated air temperature) from the same source type (e.g. PRT). 
 
 ## Prerequisites
 
