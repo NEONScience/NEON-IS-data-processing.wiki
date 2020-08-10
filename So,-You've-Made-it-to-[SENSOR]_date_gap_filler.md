@@ -18,13 +18,13 @@ For pachd1 work **do not** try to standup the pipelines that would create those 
 ## Copying location_active_dates files 
 _There are a ton of files in the `location_active_dates` repo on pachd2_. We do not want to copy all of these over. 
 
-We need to figure out what active location files we want to pull into pachd1 from pachd2. In pachd1, list the files in your [SENSOR]_merge_data_by_location repo:
+We need to figure out what specific active location files we want to pull into pachd1 from pachd2. In pachd1, list the files in your [SENSOR]_merge_data_by_location repo:
 
 ```
 # List the CFGLOCs for 2019-01-01
 pachctl list file [SENSOR]_merge_data_by_location@master:/[SENSOR]/2019/01/01
 ```
-A list of files, named as configured location IDs, will be shown (if your pipeline has been running correctly). Here, the CFGLOCs for the li191r are shown. **Your sensor will have different CFGLOCs, do not use these IDs**.
+A list of directories, named as configured location IDs, will be shown (if your pipeline has been running correctly). Here, the CFGLOCs for the li191r are shown. **Your sensor will have different CFGLOCs, do not use these IDs**.
 ```
 NAME                            TYPE SIZE     
 /li191r/2019/01/01/CFGLOC100218 dir  2.291MiB 
@@ -84,7 +84,7 @@ listPachFiles(repo = "location_active_dates", subDir = "/**")
 ```
 
 ### empty_files
-empty_files are templates for the pipeline to use when there is no data. They are _empty files_ (who knew?) with the columns you need in your output data. The pipeline will use the file to generate a table of all NAs that is in the correct format for future pipeline components to use. 
+empty_files are templates for the pipeline to use when there is no data. They are _empty files_ (who knew?) with the columns you need in your output data. When data are missing, the pipeline will use the file to generate a table of all NAs that is in the correct format for future pipeline components to use. 
 
 Within the empty files repo, the structure is very simple (Hierarchical view):
 ```
@@ -110,7 +110,7 @@ Within the empty files repo, the structure is very simple (Hierarchical view):
 
 ```
 
-There should be a file for the data, flags, uncertainty data (if applicable), and uncertainty coef (if applicable), each containing one template `.parquet` or `.json` file. Note the file names--the year/month/day in the filename are populated with real dates as needed in the output of the pipeline.
+There should be a file for the data, flags, uncertainty data (if applicable), and uncertainty coef (if applicable), each containing one template `.parquet` or `.json` file. Note the file names--the year-month-day in the filename are populated with real dates as needed in the output of the pipeline.
 
 To see what files you need in your empty_files/[SENSOR]/ directory, do:
 ```
@@ -121,7 +121,7 @@ Which will display the subdirectories needed in your empty_files/SENSOR/ directo
 
 Go ahead and make a file for your sensor on the som: `mkdir /scratch/pfs/empty_files/[SENSOR]`
 
-The 'easiest' way to make your files is to go and grab a data file from pachd1 for data, flags, calibration_coef, etc..., move it to the som, remove all data, write the files to the som, then move it to the empty_files repo, and repeat for all files. Obviously, this is no fun, so follow this script (again, you'll need to use the functions from [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm)):
+The 'easiest' way to make your files is to go and grab a data file from pachd1 for data, flags, calibration_coef, etc..., move it to the som, remove all data, write the empty files to the som, then move it to the empty_files repo, and repeat for all files. Obviously, this is no fun, so follow this script (again, you'll need to use the functions from [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm)):
 ```
 #### Example script, for moving specific CFGLOC files for the li191r in the location_active_dates step of pipeline dev
 # Author: Robert Lee, 2020-08-05
