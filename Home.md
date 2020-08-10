@@ -19,6 +19,7 @@ Pipelines are made of the following components, called in order:
 1. `[SENSOR]_structure_repo_by_location`
 1. `[SENSOR]_merge_data_by_location`
 1. `[SENSOR]_date_gap_filler`
+1. `[SENSOR]_date_gap_filler_linker`
 
 
 
