@@ -26,4 +26,4 @@ Pipelines are made of the following components, called in order:
 
 - [DAGs](https://wiki.eco.neoninternal.org/display/ci/repo+structure+ideas)
 - [WebEx Meeting Recordings](https://neoninc.sharepoint.com/:f:/r/sites/isumbrellaipt/Shared%20Documents/IS_Pipeline_Pachyderm/Training_WebEx_Videos?csf=1&web=1&e=JAxbhA)
-- [Pachyder `pachctl` Reference](https://docs.pachyderm.com/latest/reference/pachctl/pachctl/)
+- [Pachyderm `pachctl` Reference](https://docs.pachyderm.com/latest/reference/pachctl/pachctl/)
