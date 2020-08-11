@@ -16,11 +16,11 @@ Your pipeline may need a different set of output repos than are shown above; [co
 
 Each of the [SHORT-NAME]_[DATA_TYPE] modules shown in the simplistic diagram above will need to be created and stood up. There are several different existing modules to use as templates:
 
-1. [[SHORT-NAME]_calibrated_data]()
-1. [SHORT-NAME]_calibrated_flags
-1. [SHORT-NAME]_locations
-1. [SHORT-NAME]_uncertainty_coefficients
-1. [SHORT-NAME]_uncertainty_data
+1. [[SHORT-NAME]_calibrated_data](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters#short-name_calibrated_datajson)
+1. [[SHORT-NAME]_calibrated_flags](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters#short-name_calibrated_flagsjson)
+1. [[SHORT-NAME]_locations](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters#short-name_locationsjson)
+1. [[SHORT-NAME]_uncertainty_coefficients](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters#short-name_uncertainty_coefficientsjson)
+1. [[SHORT-NAME]_uncertainty_data](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters#short-name_uncertainty_datajson)
 
 If you develop another pipeline component for this step that isn't listed here, please add it to this page as a template for others.
 
@@ -31,5 +31,22 @@ In the templates below, you'll need to replace [SHORT-NAME] with your camelCase 
 > REMEMBER: Your pipeline may require modifications in the below module templates, or different modules. Make sure you understand what your pipeline needs and what each module does before standing them up. 
 
 ### [SHORT-NAME]_calibrated_data.json
+```
 
-1. 
+```
+
+### [SHORT-NAME]_calibrated_flags.json
+```
+
+```
+### [SHORT-NAME]_locations.json
+```
+
+```
+
+### [SHORT-NAME]_uncertainty_coefficients.json
+```
+
+```
+
+### [SHORT-NAME]_uncertainty_data.json
