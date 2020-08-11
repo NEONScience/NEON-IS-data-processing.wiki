@@ -24,7 +24,7 @@ library(magrittr)
 setActiveContext("pachd1")
 
 # List files, the filter to location files
-locationFiles=listPachFiles("[SENSOR]date_gap_filler_linker", subDir = "/li191r/**") %>% 
+locationFiles=listPachFiles("[SENSOR]date_gap_filler_linker", subDir = "/[SENSOR]/**") %>% 
   .[grep(pattern = "location/CFGLOC[0-9]{6}.json", x = .)] %>%
   unique()
 
@@ -42,8 +42,8 @@ The rule of thumb is that pipeline modules **_before_** the `context_filter` or 
 
 **Finding the source name to use:** The source name is an Engineering-defined term. The [avro-schemas](https://github.battelleecology.org/Engineering/avro-schemas/tree/develop/schemas) repo uses source names in the file names, and inside the schema files themselves. The schema files also list the full name of the sensor, so if you're unsure about which source name to use verify the sensor name is what you need.
 
-**Finding the data product short name:** The data product short name is a controlled term, and viewable thru the [SOM Data Product Manager](http://prod-as-web-1.ci.neoninternal.org:8080/web/somportal/home?p_p_state=maximized&p_p_mode=view&saveLastPath=false&_58_struts_action=%2Flogin%2Flogin&p_p_id=58&p_p_lifecycle=0&_58_redirect=%2Fweb%2Fsomportal%2Fdata-product-manager%3Fp_p_id%3Dsomdataproductmanager_WAR_somdataproductmanager%26p_p_lifecycle%3D1%26p_p_state%3Dnormal%26p_p_mode%3Dview%26p_p_col_id%3Dcolumn-1%26p_p_col_count%3D1%26_somdataproductmanager_WAR_somdataproductmanager_javax.portlet.action%3DupdateDataProduct). Use the search feature to find the L1 version of your product. Under your product listing, there will be a filed called 'short name'. Use this value in your pipeline name, modified away from dash-case to camelCase (e.g. `temp-air-single` should become `tempAirSingle` in your pipeline).
+**Finding the data product short name:** The data product short name is a controlled term, and viewable thru the [SOM Data Product Manager](http://prod-as-web-1.ci.neoninternal.org:8080/web/somportal/data-product-manager). Use the search feature to find the L1 version of your product. Under your product listing, there will be a filed called 'short name'. Use this value in your pipeline name, modified away from dash-case to camelCase (e.g. `temp-air-single` should become `tempAirSingle` in your pipeline).
 
-> If the link above does not deliver you to the Data Product Manager, email Ross Gaddie (rgaddie@battelleecology.org) to get access.
+> If the link above does not deliver you to the Data Product Manager, you'll need access. Put in a serviceNow ticket requesting access.
 
 ##
