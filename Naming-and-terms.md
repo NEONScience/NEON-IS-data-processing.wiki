@@ -14,6 +14,26 @@ This is a free-from string, describing where the measurement was taken ('tower',
 
 If your sensor only exists at one context, then there may not be a named context in the location JSON. _If this is the case, check with Cove_. You may not need to run `context_filter` portion of the pipeline. 
 
+### _Optional: Use R to get your location files_
+First: source the functions listed [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm). Once that's done, run the following to move some location files to the som (replacing [SENSOR] with your sensor):
+
+```
+library(magrittr)
+
+# Go to pachd1
+setActiveContext("pachd1")
+
+# List files, the filter to location files
+locationFiles=listPachFiles("[SENSOR]date_gap_filler_linker", subDir = "/li191r/**") %>% 
+  .[grep(pattern = "location/CFGLOC[0-9]{6}.json", x = .)] %>%
+  unique()
+
+# move files to the som for your use. The files will end up in /scratch/pfs/[SENSOR]/ by default, but you can change this.
+getPachFiles(repo = "[SENSOR]_date_gap_filler_linker", pachFiles = locationFiles, somDirectory = "/scratch/pfs/")
+
+
+```
+
 ## Pipelines
 
 Pipelines are named with either the _source name_ (usually a short version of the sensor name) or the data product's short name, as camelCase.
