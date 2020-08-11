@@ -12,7 +12,7 @@ This is a free-from string, describing where the measurement was taken ('tower',
 ```
 
 
-If your sensor only exists at one context, then there may not be a named context in the location JSON.
+If your sensor only exists at one context, then there may not be a named context in the location JSON. _If this is the case, check with Cove_. You may not need to run `context_filter` portion of the pipeline. 
 
 ## Pipelines
 
