@@ -53,7 +53,7 @@ You'll need to make a new subdirectory in the NEON-IS-data-processing repo, name
 
 Once saved, you'll need to update the fields in the file:
 1. `[SHORT-NAME]`: At the top of the file, in the name field, you need to replace `[SHORT-NAME]` with your product's short name
-1. `[CONTEXT]`: This is the context (similar to measurement location) for the data product. See [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Naming-and-terms) for information on how to discover what context to use. _If you find your context is empty, you may not need to run this module. Check with Cove._
+1. `[CONTEXT]`: This is the context (similar to measurement location) for the data product. See [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms) for information on how to discover what context to use. _If you find your context is empty, you may not need to run this module. Check with Cove._
 1. `[SENSOR]`: As always, you'll need to update the inputs with your source type. 
 
 Once updated, save your changes and stand up the pipeline as usual:
