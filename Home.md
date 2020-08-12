@@ -20,6 +20,14 @@ Pipelines are made of the following components, called in order:
 1. `[SENSOR]_merge_data_by_location`
 1. `[SENSOR]_date_gap_filler`
 1. `[SENSOR]_date_gap_filler_linker`
+1. `[SENSOR]_context_filter` (if the same sensor makes multiple data products)
+1. Repo filter modules   
+  i. [SHORT-NAME]_calibrated_data  
+  ii. [SHORT-NAME]_calibrated_flags  
+  iii. [SHORT-NAME]_locations  
+  iv. [SHORT-NAME]_uncertainty_coefficients  
+  v. [SHORT-NAME]_uncertainty_data  
+
 
 
 
