@@ -10,7 +10,7 @@ In short, the pipeline section listed above will set us up to perform QAQC on th
 
 ### [SHORT-NAME]_threshold_filter
 
-Like [the other `_filter` modules](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters) for more information), this module produces a repo of only threshold files as it's output. 
+Like [the other `_filter` modules](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters), this module produces a repo of only threshold files as it's output. 
 
 #### Getting input files
 If you're working in **pachd1**, the input repo for this module won't be populated with files for your sensor. 
