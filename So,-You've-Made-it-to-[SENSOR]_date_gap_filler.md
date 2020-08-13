@@ -53,6 +53,13 @@ Next, use the script below, modified to your sensor. The script is for the li191
 # I love pipes. Lets use them.
 library(magrittr)
 
+# (Edit GL) In the case that you don't have write access to the som directory, you'll need to save the .json files into your own user directory:
+# somDirectory <- "/scratch/pfs/location_active_dates/"
+somDirectory <- "/home/NEON/glitt/pfs/location_active_dates/"
+if(!dir.exists(somDirectory)){
+  dir.create(somDirectory)
+}
+
 # Go to pachd1
 setActiveContext("pachd1")
 
@@ -70,13 +77,13 @@ neededFiles=listPachFiles(repo = "location_active_dates", subDir = "/li191r/2019
   .[grepl(pattern = paste0(neededCFGs, collapse = "|"), x=.)] #This bit subsets
 
 # copy those files over to /scratch/pfs/location_active_dates/ on the som
-getPachFiles(repo = "location_active_dates", pachFiles = neededFiles, somDirectory = "/scratch/pfs/location_active_dates/")
+getPachFiles(repo = "location_active_dates", pachFiles = neededFiles, somDirectory = somDirectory)
 
 # Switch back to pachd1
 setActiveContext("pachd1")
 
 # put the SOM server files in the repo
-putPachFiles(repo = "location_active_dates", somDirectory = "/scratch/pfs/location_active_dates/")
+putPachFiles(repo = "location_active_dates", somDirectory = somDirectory)
 
 # OPTIONAL - Check out if it went OK
 listPachFiles(repo = "location_active_dates", subDir = "/**")
