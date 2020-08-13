@@ -126,7 +126,9 @@ pachctl list file [SENSOR]_merge_data_by_location@master:/[SENSOR]/2019/01/01/*
 
 Which will display the subdirectories needed in your empty_files/SENSOR/ directory. 
 
-Go ahead and make a file for your sensor on the som: `mkdir -p /scratch/pfs/empty_files/[SENSOR]` where the -p allows parent directories to be created.
+Go ahead and make a file for your sensor on the som: `mkdir -p /scratch/pfs/empty_files/[SENSOR]` 
+where the -p allows parent directories to be created.
+
 Note - if you cannot write to `/scratch/pfs/`, try your user directory e.g. `mkdir -p /home/NEON/[USER_NAME]/pfs/empty_files/[SENSOR]/`
 
 The 'easiest' way to make your files is to go and grab a data file from pachd1 for data, flags, calibration_coef, etc..., move it to the som, remove all data, write the empty files to the som, then move it to the empty_files repo, and repeat for all files. Obviously, this is no fun, so follow this script (again, you'll need to use the functions from [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm)):
