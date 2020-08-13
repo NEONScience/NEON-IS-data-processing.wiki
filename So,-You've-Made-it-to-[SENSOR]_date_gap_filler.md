@@ -121,7 +121,7 @@ There should be a file for the data, flags, uncertainty data (if applicable), an
 
 To see what files you need in your empty_files/[SENSOR]/ directory, do:
 ```
-pachctl list files [SENSOR]_merge_data_by_location@master:/[SENSOR]/2019/01/01/*
+pachctl list file [SENSOR]_merge_data_by_location@master:/[SENSOR]/2019/01/01/*
 ```
 
 Which will display the subdirectories needed in your empty_files/SENSOR/ directory. 
