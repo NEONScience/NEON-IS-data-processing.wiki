@@ -49,6 +49,11 @@ As with the other filter modules, you can use the following template to stand up
 }
 ```
 
+Note that the `Term` and `Ctxt` inputs are optional, according to the [`flow.thsh.slct.R` documentation](https://github.com/NEONScience/NEON-IS-data-processing/blob/master/flow/flow.thsh.filt/flow.thsh.filt.R). If you are having trouble returning data you may need to omit one of these terms. You should also look at the [def.thsh.json.filt.R documentation](https://github.com/NEONScience/NEON-IS-data-processing/blob/master/pack/NEONprocIS.qaqc/R/def.thsh.json.filt.R) to understand how the `Term` and `Ctxt` inputs are used to extract the relevant thresholds.
+
+### [SHORT-NAME]_threshold_select
+
+Here again you should update the `[SHORT-NAME]` and `[SENOSR]` fields with the values used in your pipeline. You'll also need to update the `[#]` portion of the `TermCtxt[#]` text, with a number between 1 and 6. This number refers to what level of specificity to use in collecting thresholds: `1` means use thresholds for specific sensors and over specific timescales, `6` means use Observatory-level thresholds over larger time periods. See the [flow.thsh.slct.R documentation](https://github.com/NEONScience/NEON-IS-data-processing/blob/master/flow/flow.thsh.slct/flow.thsh.slct.R) for more info, but for most pipelines `1` will probably be the best choice.
 
 ```
 {
