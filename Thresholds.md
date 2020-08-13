@@ -24,10 +24,10 @@ As with the other filter modules, you can use the following template to stand up
 ```
 {
   "pipeline": {
-    "name": "tempSoil_threshold_filter"
+    "name": "[SHORT-NAME]_threshold_filter"
   },
   "transform": {
-    "cmd": ["Rscript","/flow.thsh.filt.R","DirIn=$threshold","DirOut=/pfs/out","Term=temp","Ctxt=soil"],
+    "cmd": ["Rscript","/flow.thsh.filt.R","DirIn=$threshold","DirOut=/pfs/out","Term=[TERM]","Ctxt=[CONTEXT]"],
     "image": "quay.io/battelleecology/neon-is-thsh-filt-r:v0.0.7",
     "image_pull_secrets":["battelleecology-quay-read-all-pull-secret"],
     "env": {
