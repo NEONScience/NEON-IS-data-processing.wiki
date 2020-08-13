@@ -55,7 +55,7 @@ library(magrittr)
 
 # (Edit GL) In the case that you don't have write access to the som directory, you'll need to save the .json files into your own user directory:
 # somDirectory <- "/scratch/pfs/location_active_dates/"
-somDirectory <- "/home/NEON/glitt/pfs/location_active_dates/"
+somDirectory <- "/home/NEON/[USER_NAME_HERE]/pfs/location_active_dates/"
 if(!dir.exists(somDirectory)){
   dir.create(somDirectory)
 }
@@ -135,7 +135,7 @@ Note - if you cannot write to `/scratch/pfs/`, try your user directory e.g.
 
 The 'easiest' way to make your files is to go and grab a data file from pachd1 for data, flags, calibration_coef, etc..., move it to the som, remove all data, write the empty files to the som, then move it to the empty_files repo, and repeat for all files. Obviously, this is no fun, so follow this script (again, you'll need to use the functions from [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm)):
 ```
-#### Example script, for moving specific CFGLOC files for the prt in the location_active_dates step of pipeline dev
+#### Example script, for moving specific CFGLOC files for the li191r in the location_active_dates step of pipeline dev
 # Author: Robert Lee, 2020-08-05
 # I love pipes. Lets use them.
 library(magrittr)
@@ -148,7 +148,7 @@ pfsDir <- "/home/NEON/[INSERT USER NAME HERE]/pfs"#location_active_dates/"
 setActiveContext("pachd1")
 
 # List all data files from the last pipeline step
-latestPipelineFiles=listPachFiles(repo = "prt_merge_data_by_location", subDir = "prt/2019/01/01/*/*")
+latestPipelineFiles=listPachFiles(repo = "li191r_merge_data_by_location", subDir = "li191r/2019/01/01/*/*")
 
 # Lets parse the directories in our pachd1 data, since we need on file per directory here
 dirsNeeded= latestPipelineFiles %>%
@@ -172,11 +172,11 @@ for(dir in dirsNeeded){
 }
 
 # copy our data files over to the som
-getPachFiles(repo = "prt_merge_data_by_location", pachFiles = filesNeeded, somDirectory = paste0(pfsDir,"/empty_files/"))
+getPachFiles(repo = "li191r_merge_data_by_location", pachFiles = filesNeeded, somDirectory = paste0(pfsDir,"/empty_files/"))
 
 
 # Loop thru the files we pulled down to som
-for(file in dir(paste0(pfsDir,"/empty_files/prt/"), recursive=T, full.names=T)){
+for(file in dir(paste0(pfsDir,"/empty_files/li191r/"), recursive=T, full.names=T)){
   
   # We need to make a new directory for our empty files, what is the name?
   newDir=file %>%
@@ -197,11 +197,11 @@ for(file in dir(paste0(pfsDir,"/empty_files/prt/"), recursive=T, full.names=T)){
   }
   
   # Where will our new empty file live? Build directory path
-  emptyDir=paste0(pfsDir,"/empty_files/prt/", newDir)
+  emptyDir=paste0(pfsDir,"/empty_files/li191r/", newDir)
   
   # Make the directory, if needed
   if(!dir.exists(paths = emptyDir)){
-    dir.create(paste0(pfsDir,"/empty_files/prt/", newDir))
+    dir.create(paste0(pfsDir,"/empty_files/li191r/", newDir))
   }
   
   # handle file types differently. Parquet: read in the file, save only columns. JSON: save '{}' out, apparently.
@@ -209,17 +209,17 @@ for(file in dir(paste0(pfsDir,"/empty_files/prt/"), recursive=T, full.names=T)){
     actualData = NEONprocIS.base::def.read.parq(file)
     emptyData=actualData[-c(1:nrow(actualData)),]
     
-    NEONprocIS.base::def.wrte.parq(data = emptyData, NameFile = paste0(emptyDir, "/prt_location_year-month-day", appendName, ".parquet"))
+    NEONprocIS.base::def.wrte.parq(data = emptyData, NameFile = paste0(emptyDir, "/li191r_location_year-month-day", appendName, ".parquet"))
   }else if(grepl(pattern = "json", x = file)){
-    writeLines(text="{}", con =  paste0(emptyDir, "/prt_location_year-month-day", appendName, ".json"))
+    writeLines(text="{}", con =  paste0(emptyDir, "/li191r_location_year-month-day", appendName, ".json"))
   }
 }
 
 # clean out our bad file structures, before moving
-system(paste0("rm -R ",pfsDir,"/empty_files/prt/2019/"))
+system(paste0("rm -R ",pfsDir,"/empty_files/li191r/2019/"))
 
 # move our new files over. Currently this moves all of the stuff in
-putPachFiles(repo="empty_files", pachDir = "prt", somDirectory = paste0(pfsDir,"/empty_files/prt"))
+putPachFiles(repo="empty_files", pachDir = "li191r", somDirectory = paste0(pfsDir,"/empty_files/li191r"))
 
 # OPTIONAL - Check out if it went OK
 listPachFiles(repo = "empty_files", subDir = "/**")
