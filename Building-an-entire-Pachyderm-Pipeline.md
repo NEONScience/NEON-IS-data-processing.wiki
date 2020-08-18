@@ -266,7 +266,7 @@ This may be needed at any point in the pipeline.
 1. Make R script in NEON-IS-data-processing/flow. Flow.qaqc.temp.air.aspi.R is a good template to work off of.
 2. Make docker file in NEON-IS-data-processing/flow.
 * Copy a docker file from flow script and edit.
-* File must be named “Docker”.
+* File must be named “Dockerfile”.
 3. Make renv.lock file in R.
 * open flow.renv.init.rstr.R and change change working directory to be the parent directory of the module folder in NEON-IS-data-processing/flow
 * source file and select “y” to restart R session
