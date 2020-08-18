@@ -278,10 +278,11 @@ This may be needed at any point in the pipeline.
 * EXAMPLE: 'pachctl put file -o avro_schemas@master:/dp0p/flags_troll_specific.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/flags_troll_specific.avsc'
 
 **Using MobaXTerm** 
-Build docker image in pachyderm and push to quay.io. Example command workflow:
-* 'docker build --no-cache -t neon-is-troll-flags-r ~/R/NEON-IS-data-processing/flow/flow.troll.flags'
-* 'docker tag neon-is-troll-flags-r quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
-* 'docker push quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
+
+4. Build docker image in pachyderm and push to quay.io. Example command workflow:
+* docker build --no-cache -t neon-is-troll-flags-r ~/R/NEON-IS-data-processing/flow/flow.troll.flags
+* docker tag neon-is-troll-flags-r quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2
+* docker push quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2
 
 
 
