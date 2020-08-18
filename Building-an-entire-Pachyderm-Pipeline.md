@@ -258,5 +258,33 @@ Essentially, you’re going to repeat some of the steps from above, but with a n
       * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_merge_data_by_location.json`
 6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.  Follow the same `list file` command shown in Step 9, but edit the command to include the merge_data_by_location file
 
+### **STEP 11: Creating a Science Module:**
+This may be needed at any point in the pipeline.
+
+**Using RStudio**
+
+1. Make R script in NEON-IS-data-processing/flow. Flow.qaqc.temp.air.aspi.R is a good template to work off of.
+2. Make docker file in NEON-IS-data-processing/flow.
+	*Copy a docker file from flow script and edit
+	*File must be named “Docker”
+3. Make renv.lock file in R
+	*open flow.renv.init.rstr.R and change change working directory to be the parent directory of the module folder in NEON-IS-data-processing/flow
+	*source file and select “y” to restart R session
+	*renv.lock file will appear in the module folder
+4. Build docker image in pachyderm and push to quay.io (see instructions in next section).
+5. Make a json in NEON-IS-data-processing/pipe with pipeline inputs
+	*Reference new docker image tag
+	*May need to create new avro schema to reference if creating new fields. Make sure to copy over to pachyderm.
+        *EXAMPLE: 'pachctl put file -o avro_schemas@master:/dp0p/flags_troll_specific.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/flags_troll_specific.avsc'
+
+**Using MobaXTerm** 
+Build docker image in pachyderm and push to quay.io 
+Example command workflow:
+'docker build --no-cache -t neon-is-troll-flags-r ~/R/NEON-IS-data-processing/flow/flow.troll.flags'
+'docker tag neon-is-troll-flags-r quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
+'docker push quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
+
+
+
 TO BE CONTINUED...
 
