@@ -265,24 +265,23 @@ This may be needed at any point in the pipeline.
 
 1. Make R script in NEON-IS-data-processing/flow. Flow.qaqc.temp.air.aspi.R is a good template to work off of.
 2. Make docker file in NEON-IS-data-processing/flow.
-	*Copy a docker file from flow script and edit
-	*File must be named “Docker”
-3. Make renv.lock file in R
-	*open flow.renv.init.rstr.R and change change working directory to be the parent directory of the module folder in NEON-IS-data-processing/flow
-	*source file and select “y” to restart R session
-	*renv.lock file will appear in the module folder
+* Copy a docker file from flow script and edit.
+* File must be named “Docker”.
+3. Make renv.lock file in R.
+* open flow.renv.init.rstr.R and change change working directory to be the parent directory of the module folder in NEON-IS-data-processing/flow
+* source file and select “y” to restart R session
+* renv.lock file will appear in the module folder
 4. Build docker image in pachyderm and push to quay.io (see instructions in next section).
 5. Make a json in NEON-IS-data-processing/pipe with pipeline inputs
-	*Reference new docker image tag
-	*May need to create new avro schema to reference if creating new fields. Make sure to copy over to pachyderm.
-        *EXAMPLE: 'pachctl put file -o avro_schemas@master:/dp0p/flags_troll_specific.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/flags_troll_specific.avsc'
+* Reference new docker image tag
+* May need to create new avro schema to reference if creating new fields. Make sure to copy over to pachyderm.
+* EXAMPLE: 'pachctl put file -o avro_schemas@master:/dp0p/flags_troll_specific.avsc -f ~/R/NEON-IS-avro-schemas/dp0p/flags_troll_specific.avsc'
 
 **Using MobaXTerm** 
-Build docker image in pachyderm and push to quay.io 
-Example command workflow:
-'docker build --no-cache -t neon-is-troll-flags-r ~/R/NEON-IS-data-processing/flow/flow.troll.flags'
-'docker tag neon-is-troll-flags-r quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
-'docker push quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
+Build docker image in pachyderm and push to quay.io. Example command workflow:
+* 'docker build --no-cache -t neon-is-troll-flags-r ~/R/NEON-IS-data-processing/flow/flow.troll.flags'
+* 'docker tag neon-is-troll-flags-r quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
+* 'docker push quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2'
 
 
 
