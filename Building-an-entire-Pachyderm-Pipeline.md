@@ -288,12 +288,28 @@ If you're next step is to create the date_gap_filler, please follow the informat
 
 **Using MobaXTerm** 
 
-4. Build docker image in pachyderm and push to quay.io. Example command workflow:
+6. Build docker image in pachyderm and push to quay.io. Example command workflow:
 * docker build --no-cache -t neon-is-troll-flags-r ~/R/NEON-IS-data-processing/flow/flow.troll.flags
 * docker tag neon-is-troll-flags-r quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2
 * docker push quay.io/ncatolico/neon-is-troll-flags-r:v0.0.2
 
+### **STEP 12: Create Your Date Gap Filler _Linker_ Pipeline **
 
+**Using RStudio**
+
+1. Open the _prt_date_gap_filler_linker.json_ file from _~/R/NEON-IS-data-processing/pipe/prt_
+2. Save the file to your sensor’s directory, e.g., _NEON-IS-data-processing/pipe/[SENSOR]/[SENSOR]_date_gap_filler_linker.json_
+3. Do a 'find and replace' within the file to find 'prt' and replace with your sensor's name, e.g., 'pqs1'
+4. Save the file
+
+**Using MobaXTerm** 
+
+5. Create the pipeline in MobaXterm:
+   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_date_gap_filler_linker.json `
+      * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_date_gap_filler_linker.json`
+6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.  Follow the same `list file` command shown in Step 9, but edit the command to include the date_gap_filler_linker file
+
+### **STEP 13: Create Your Context Filter **
 
 TO BE CONTINUED...
 
