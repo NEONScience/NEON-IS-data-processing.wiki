@@ -311,5 +311,7 @@ If you're next step is to create the date_gap_filler, please follow the informat
 
 ### **STEP 13: Create Your Context Filter **
 
+Please follow the directions outlined [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Context-filter) to create your context filter
+
 TO BE CONTINUED...
 
