@@ -258,8 +258,17 @@ Essentially, you’re going to repeat some of the steps from above, but with a n
       * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_merge_data_by_location.json`
 6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.  Follow the same `list file` command shown in Step 9, but edit the command to include the merge_data_by_location file
 
-### **STEP 11: Creating a Science Module:**
-This may be needed at any point in the pipeline.
+
+### **STEP 11: Create Your Date Gap Filler Pipeline OR Your Science Module**
+**Your next step will either be to create your date_gap_filler.json file OR to create a Science Module**. In most cases, it will be the former.
+
+**Create your date gap filler pipeline**
+
+If you're next step is to create the date_gap_filler, please follow the information provided: [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/So,-You've-Made-it-to-%5BSENSOR%5D_date_gap_filler).  Once completed, you'll need to create your *[SENSOR]_date_gap_filler.json* file in RStudio by following the steps outlined in STEP 10 above, i.e., starting with the _prt_date_gap_filler.json_ file as a template to build your sensor's file.  A simple find and replace within the file to replace the word _prt_ with your sensor's name, e.g., _pqs1_, is all that's needed here. Save the file, and then create the pipeline in MobaXterm:
+* `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_date_gap_filler.json `
+    * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_date_gap_filler.json `
+
+**Create your Science Module (This may be needed at any point in the pipeline)**
 
 **Using RStudio**
 
