@@ -1,9 +1,9 @@
 
 ## Pipelines
 
-Pipelines are named with either the _source type_ (corresponds to the L0 sensor schema defined by engineering, usually a short version of the sensor model) or the data product's short name, as camelCase. The data product short name can be found in the data product manager.
+Pipelines are named with either the _source type_ (corresponds to the L0 sensor schema defined by engineering, usually a short version of the sensor model) or the data product's short name, as camelCase. 
 
-The rule of thumb is that pipeline modules **_before_** the `context_filter` or `related_location_grouper` stage use the source name (e.g. `prt_`), while modules **_after_** this step use the data product short name (e.g. `soilTemp_`).
+The rule of thumb is that pipeline modules **_before_** the `context_filter` or `related_location_grouper` stage use the source name (e.g. `prt_`), while modules **_after_** this step use the data product short name (e.g. `tempSoil_`).
 
 **Finding the source name to use:** The source name is an Engineering-defined term. The [avro-schemas](https://github.battelleecology.org/Engineering/avro-schemas/tree/develop/schemas) repo uses source names in the file names, and inside the schema files themselves. The schema files also list the full name of the sensor, so if you're unsure about which source name to use verify the sensor name is what you need.
 
