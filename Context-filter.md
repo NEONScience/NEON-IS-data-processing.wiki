@@ -6,7 +6,7 @@ Essentially, this lets us create multiple data products (e.g. soil temperature, 
 
 ## Prerequisites
 
-`[SENSOR]_date_gap_filler_linker` feeds the `[SENSOR]_active_context` module, so make sure that is set up. `[SENSOR]_date_gap_filler_linker` comes after `[SENSOR]_date_gap_filler`, see [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/So,-You've-Made-it-to-%5BSENSOR%5D_date_gap_filler) to see how to set that up.
+`[SENSOR]_date_gap_filler_linker` feeds the `[SHORT-NAME]_context_filter` module, so make sure that is set up. `[SENSOR]_date_gap_filler_linker` comes after `[SENSOR]_date_gap_filler`, see [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/So,-You've-Made-it-to-%5BSENSOR%5D_date_gap_filler) to see how to set that up.
 
 ## The pipeline spec
 Beginning with this module, we'll switch away from the source type/sensor name in the pipeline modules, and move to referring to the data product being made. As with the source type, we need to use a controlled name for the data product going forward. See [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms) for information.
