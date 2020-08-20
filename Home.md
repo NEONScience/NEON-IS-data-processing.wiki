@@ -11,7 +11,9 @@ Pipelines are made of the following components, called in order:
 1. `import_trigger`
 1. `data_source_[SENSOR]_site`
 1. `data_source_[SENSOR]_linkmerge`
-1. `[SENSOR]_data_calibration_group` (fed by `data_source_[SENSOR]_linkmerge` and `calibration`)
+1. `[SENSOR]_data_calibration_group_path` 
+1. `[SENSOR]_data_calibration_group` (fed by `[SENSOR]_data_calibration_group_path` and `calibration`)
+1. `[SENSOR]_data_calibration_linker` (fed by `[SENSOR]_data_calibration_group_path` and `[SENSOR]_data_calibration_group`)
 1. `[SENSOR]_calibration_filter `
 1. `[SENSOR]_calibration_conversion`
 1. `[SENSOR]_calibrated_location_group`
@@ -20,6 +22,7 @@ Pipelines are made of the following components, called in order:
 1. `[SENSOR]_merge_data_by_location`
 1. `[SENSOR]_date_gap_filler`
 1. `[SENSOR]_date_gap_filler_linker`
+1. `[SENSOR]_named_location_filter`
 1. `[SENSOR]_context_filter` (if the same sensor makes multiple data products)
 1. Repo filter modules   
   i. [SHORT-NAME]_calibrated_data  
