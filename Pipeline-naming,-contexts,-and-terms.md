@@ -11,12 +11,13 @@ The rule of thumb is that pipeline modules **_before_** the `context_filter` or 
 
 > If the link above does not deliver you to the Data Product Manager, you'll need access. Put in a serviceNow ticket requesting access.
 
-## Contexts
+## Contexts and Context Groups
 
-This is a free-from string, describing where the measurement was taken ('tower', 'soil') or the assembly ('single-aspirated').  Context information can 
-be found either in the:
-1. Context column in the Omnibus dp-context.csv file [here](https://github.battelleecology.org/BattelleEcology/omnibus-tools/blob/master/pdr/dp-context.csv), or 
-2. Location JSON file(s) produced by the [SENSOR]_date_gap_filler_linker module (and stored in the [SENSOR]_date_gap_filler_linker repo).  This file will list a context for the associated CFGLOC, with an entry that looks like:
+Context is a free-from string, describing where the measurement was taken ('tower', 'soil') or the assembly ('single-aspirated').  Context is needed to differentiate sensors of the same source type (e.g. prt) that feed into different data products. For example, the context 'soil' identifies prts that are part of the soil temperature data product. The context 'surfacewater' identifies prts that feed into the surface water temperature product. 
+
+A context group is similar to context, but includes a unique number at the end that is used to identify a set of sensors (same or different source types) that belong to a specific instance of a data product. For example, aspirated-single-123 is the context group that identifies the prt, dualfan, windobserverii, and heater that are used to process the single aspirated air temperature product at e.g. tower level 2 at NIWO. 
+
+Contexts and context groups are properties of named locations, and can be found in the location JSON file for a sensor, as produced by the [SENSOR]_calibrated_location_group module and found in the associated output repository of the same name. Or, it can be found in the location JSON file for a particular named location, as produced by the [SENSOR]_date_gap_filler_linker module and found in the associated output repository of the same name. These files will list a context and context group (if applicable) for the associated named location, with an entry that looks something like:
 
 ```
    ...
@@ -25,9 +26,14 @@ be found either in the:
    "active_periods": [
      {
        ...
-```
+``` 
 
-If your sensor only exists at one context, then there may not be a named context in the location JSON. _If this is the case, check with Cove_. You may not need to run `context_filter` portion of the pipeline. 
+Context information must be populated in the database before it can be used in data product pipelines. Steps to creating contexts are:
+1. Determine the contexts needed and indicate them in the dp-context.csv file [here](https://github.battelleecology.org/BattelleEcology/omnibus-tools/blob/master/pdr/dp-context.csv).  
+2. Figure out how to map the contexts to existing locations. For example, the "soil" context will correspond to prts at HOR indices _001_ through _005_ and VER indices _501_ through _509_. 
+3. Send an email to Dawn in CI asking her to please populate the contexts you want and how to map them to existing locations. Let her know you edited dp-context.csv.
+
+If your sensor type (source type) only feeds into one data product, you may not need context and will probably not run the context filter module in your pipeline. _Check with Cove to be sure_. 
 
 ### _Optional: Use R to get your location files_
 First: source the functions listed [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm). Once that's done, run the following to move some location files to the som (replacing [SENSOR] with your sensor):
