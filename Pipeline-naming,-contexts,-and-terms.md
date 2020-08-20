@@ -1,7 +1,7 @@
 
 ## Pipelines
 
-Pipelines are named with either the _source type_ (corresponds to the L0 sensor schema defined by engineering, usually a short version of the sensor model) or the data product's short name, as camelCase. 
+Pipelines are named with either the _source type_ (usually a short version of the sensor model) or the data product's short name, as camelCase. 
 
 The rule of thumb is that pipeline modules **_before_** the `context_filter` or `related_location_grouper` stage use the source name (e.g. `prt_`), while modules **_after_** this step use the data product short name (e.g. `tempSoil_`).
 
