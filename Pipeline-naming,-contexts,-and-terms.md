@@ -14,7 +14,9 @@ The rule of thumb is that pipeline modules **_before_** the `context_filter` or 
 ## Contexts
 
 This is a free-from string, describing where the measurement was taken ('tower', 'soil') or the assembly ('single-aspirated').  Context information can 
-be found either [here](https://github.battelleecology.org/BattelleEcology/omnibus-tools/blob/master/pdr/dp-context.csv) or by opening the location JSON files produced by the [SENSOR]_date_gap_filler_linker module (and stored in the [SENSOR]_date_gap_filler_linker repo).  The latter will list a context for the associated CFGLOC, with an entry that looks like:
+be found either in the:
+1. Context column in the Omnibus dp-context.csv file [here](https://github.battelleecology.org/BattelleEcology/omnibus-tools/blob/master/pdr/dp-context.csv), or 
+2. Location JSON file(s) produced by the [SENSOR]_date_gap_filler_linker module (and stored in the [SENSOR]_date_gap_filler_linker repo).  This file will list a context for the associated CFGLOC, with an entry that looks like:
 
 ```
    ...
