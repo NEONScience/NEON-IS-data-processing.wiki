@@ -62,9 +62,115 @@ getPachFiles(repo = "[SENSOR]_date_gap_filler_linker", pachFiles = locationFiles
 
 ## Terms
 
-At various stages of pipeline construction, you'll want to specify the term in a module or your own code. Christine Laney's [Workbook Checker App](http://den-raven-1.ci.neoninternal.org/workbook-checker-app/) is an excellent tool to look up the terms used in your data product. One thing to keep in mind when using that tool is what kind of data your module is working on. For example, prior to aggregation of data up to 1, 2, 5 or 30 minute data, your terms will not have 'Mean' in them (e.g. `linePAR`), while after the aggregation step the terms will have 'Mean" appended to them (e.g. `linePARMean`).
+At various stages of pipeline construction, you'll want to specify the term in a module or your own code. In nearly all cases, terms found in data files are controlled by schemas. Schemas specify the column (term) naming for the data in a data file and also contain documentation and units for each term. 
 
-If you're unsure what term to invoke in your module, it's usually helpful to look at the upstream repo to see if there are terms listed in those files. For example, the [[SHORT-NAME]_threshold_filter](﻿﻿﻿﻿https://github.com/NEONScience/NEON-IS-data-processing/wiki/Thresholds) module pulls data in from the /threshold/ repo, which contains a file called 'thesholds.json'. You can pull that file into the SOM from pachd1/pachd2, open it up, and look for a term related to your data product.
+L0 schemas are created by Engineering for each source type (a.k.a. sensor type, e.g. prt). They are located in the [Engineering/NEON-IS-avro-schemas](https://github.battelleecology.org/Engineering/avro-schemas/tree/develop/schemas) Git repo. 
+
+**The L0 schema for the prt source type (prt.avsc)**:
+```
+{
+    "type": "record",
+    "name": "prt",
+    "namespace": "org.neonscience.schema.device",
+    "doc": "100 Ohm Platinum Resistance Thermometer",
+    "__version": "1.0",
+    "__neon_parts": [
+        "CA00110002",
+        "AB03950006",
+        "AB03960000",
+        "CF00610000",
+        "CF00620000",
+        "AB03950012",
+        "AB03950075",
+        "CD03220010",
+        "CD03220000"
+    ],
+    "fields": [
+        {
+            "name": "source_id",
+            "type": "string",
+            "doc": "Source serial number or MAC address"
+        },
+        {
+            "name": "site_id",
+            "type": "string",
+            "doc": "NEON site identifier"
+        },
+        {
+            "name": "readout_time",
+            "type": {
+                "type": "long",
+                "logicalType": "timestamp-millis"
+            },
+            "doc": "Timestamp of readout expressed in milliseconds since epoch",
+            "__neon_units": "millisecond"
+        },
+        {
+            "name": "resistance",
+            "type": "float",
+            "doc": "Measured resistance of the platinum resistance thermometer",
+            "__neon_units": "ohm",
+            "__neon_stream_id": "0"
+        }
+    ]
+}
+```
+
+In the calibration module, L0 terms that undergo calibration will change to L0' terms. For example, 'resistance' changes to 'temp' in the prt pipeline. To change the terms from input to output, you will create a schema that specifies the new terms and send this as an input into the module (note that some terms may not change). L0' and higher schemas are created by Science and housed in the [NEONScience/NEON-IS-avro-schemas](https://github.com/NEONScience/NEON-IS-avro-schemas) Git repo.  
+
+**The L0' schema for the prt source type (prt_calibrated.avsc)**:
+```
+{
+  "type": "record",
+  "name": "prt_calibrated",
+  "namespace": "org.neonscience.schema.dp0p",
+  "doc": "Calibrated Platinum Resistance Thermometer.",
+  "fields": [
+    {
+      "name": "source_id",
+      "type": "string",
+      "doc": "Source serial number or mac address"
+    },
+    {
+      "name": "site_id",
+      "type": [
+          "null",
+          {
+            "type": "fixed",
+            "size": 4,
+            "name": "utf8"
+          }
+      ],
+      "doc": "NEON site identifier"
+    },
+    {
+      "name": "readout_time",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Timestamp of readout expressed in milliseconds since epoch",
+      "__neon_units": "millisecond"
+    },
+    {
+      "name": "temp",
+      "type": [
+        "null",
+        "float"
+        ],
+      "default": null,
+      "doc": "The temperature measured by the PRT as determined by applying the calibration polynomial coefficients to the measured resistance.",
+      "__neon_units": "celcius"
+    }
+    ]
+}
+```
+
+Christine Laney's [Workbook Checker App](http://den-raven-1.ci.neoninternal.org/workbook-checker-app/) is an excellent tool to look up the terms used in your data product. One thing to keep in mind when using that tool is what kind of data your module is working on. For example, prior to aggregation of data up to 1, 2, 5 or 30 minute data, your terms will not have 'Mean' in them (e.g. `linePAR`), while after the aggregation step the terms will have 'Mean" appended to them (e.g. `linePARMean`). 
+
+Another important thing to keep in mind is that the L0 terms (and L0' terms) used in your data product will likely change in the new processing system! This is because data products that use data from the same source type will have a common portion of the pipeline that applies calibration, so all products that use that source type must use the same L0 term name. This is not the case in the existing processing system. For example, the soil temperature and single-aspirated air temperature data products both use prt data. The existing L0 term for soil temperature is the terms database is `soilPRTResistance`, whereas the existing L0 term for single-aspirated air temperature is `PRTResistance`. In the new system, the L0 term for prts across all product pipelines is `resistance`, and the L0' term for prts across all product pipelines is `temp`. 
+
+If you're unsure what term to invoke in your module, it's usually helpful to look at the upstream repo to see if there are terms listed in those files. For example, the [[SHORT-NAME]_threshold_filter](﻿﻿﻿﻿https://github.com/NEONScience/NEON-IS-data-processing/wiki/Thresholds) module pulls data in from the /threshold/ repo, which contains a file called 'thresholds.json'. You can pull that file into the SOM from pachd1/pachd2, open it up, and look for a term related to your data product.
 
 **Move the file**:
 ```
@@ -93,3 +199,5 @@ Use WinSCP or the `Export` button under `More` in the RStudio file browser pane.
             "string_value": null
         }
 ```
+
+**IMPORTANT**: In the QA/QC module, the term(s) listed in the thresholds.json must match the terms in the data file. _These may not automatically match!_  The existing processing system uses L0 terms for assignment of thresholds. In the new processing system, the L0' terms are used. You will need to work with CI to change the terms assigned to thresholds on INT to the new L0' terms for the source type. For example, the thresholds for soil temperature and single-aspirated air temperature in the current processing system are associated with the L0 terms `soilPRTResistance` and `PRTResistance`, respectively. In the new system, we changed the threshold terms on INT for both products to `temp`, which is the new L0' term for prt sensors. But then how do we differentiate between thresholds for soil temperature vs. air temperature? Context! The 'soil' context is used in the threshold filter for soil temperature, and the 'single-aspirated' context is used in the threshold filter for single-aspirated air temperature.  
