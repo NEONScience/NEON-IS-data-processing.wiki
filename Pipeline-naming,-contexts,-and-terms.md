@@ -36,7 +36,7 @@ Contexts and context groups are properties of named locations, and can be found 
 
 Context information must be populated in the database before it can be used in data product pipelines. Steps to creating contexts are:
 1. Determine the contexts needed and indicate them in the [dp-context.csv](https://github.battelleecology.org/BattelleEcology/omnibus-tools/blob/master/pdr/dp-context.csv) file. 
-2. Figure out how to map the contexts and/or context groups to existing locations. For example, the "soil" context will correspond to prts at HOR indices _001_ through _005_ and VER indices _501_ through _509_. 
+2. Figure out how to map the contexts and/or context groups to existing locations. For example, the "soil" context will correspond to prts at HOR indices _001_ through _005_ and VER indices _501_ through _509_. While you're at it, figure out a similar mapping between L0 data rate and location indices for a source type. You'll eventually need that populated in the database too.
 3. Send an email to Dawn in CI asking her to please populate the contexts and/or context groups you want and indicate how to map them to existing locations. Let her know you edited dp-context.csv.
 
 
