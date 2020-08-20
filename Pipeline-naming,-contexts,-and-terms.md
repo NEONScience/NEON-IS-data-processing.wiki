@@ -20,7 +20,7 @@ If your sensor type (source type) only feeds into one data product, and that dat
 
 A context group is similar to context, but includes a unique number at the end that is used to identify a set of sensors (same or different source types) that belong to a specific instance of a data product. For example, aspirated-single-123 is the context group that identifies the prt, dualfan, windobserverii, and heater that are used to process the single aspirated air temperature product at e.g. tower level 2 at NIWO. 
 
-Contexts and context groups are properties of named locations, and can be found in the location JSON file for a sensor, as produced by the [SENSOR]_calibrated_location_group module and found in the associated output repository of the same name. Or, it can be found in the location JSON file for a particular named location, as produced by the [SENSOR]_date_gap_filler_linker module and found in the associated output repository of the same name. These files will list a context and context group (if applicable) for the associated named location, with an entry that looks something like:
+Contexts and context groups are properties of named locations, and can be found in the location JSON file for a sensor, as produced by the [SENSOR]_calibrated_location_group module and found in the associated output repository of the same name. Or, it can be found in the location JSON file for a particular named location, as produced by the `[SENSOR]_date_gap_filler_linker` module and found in the associated output repository of the same name. These files will list a context and context group (if applicable) for the associated named location, with an entry that looks something like:
 
 ```
    ...
@@ -35,7 +35,7 @@ Contexts and context groups are properties of named locations, and can be found 
 ``` 
 
 Context information must be populated in the database before it can be used in data product pipelines. Steps to creating contexts are:
-1. Determine the contexts needed and indicate them in the dp-context.csv file [here](https://github.battelleecology.org/BattelleEcology/omnibus-tools/blob/master/pdr/dp-context.csv). 
+1. Determine the contexts needed and indicate them in the [dp-context.csv](https://github.battelleecology.org/BattelleEcology/omnibus-tools/blob/master/pdr/dp-context.csv) file. 
 2. Figure out how to map the contexts and/or context groups to existing locations. For example, the "soil" context will correspond to prts at HOR indices _001_ through _005_ and VER indices _501_ through _509_. 
 3. Send an email to Dawn in CI asking her to please populate the contexts and/or context groups you want and indicate how to map them to existing locations. Let her know you edited dp-context.csv.
 
@@ -116,7 +116,7 @@ L0 schemas are created by Engineering for each source type (a.k.a. sensor type, 
 }
 ```
 
-In the calibration module, L0 terms that undergo calibration will change to L0' terms. For example, 'resistance' changes to 'temp' in the prt pipeline. To change the terms from input to output, you will create a schema that specifies the new terms and send this as an input into the module (note that some terms may not change). L0' and higher schemas are created by Science and housed in the [NEONScience/NEON-IS-avro-schemas](https://github.com/NEONScience/NEON-IS-avro-schemas) Git repo.  
+In the calibration module, L0 terms that undergo calibration will change to L0' terms. For example, `resistance` changes to `temp` in the prt pipeline. To change the terms from input to output, you will create a schema that specifies the new terms and send this as an input into the module (note that some terms may not change). L0' and higher schemas are created by Science and housed in the [NEONScience/NEON-IS-avro-schemas](https://github.com/NEONScience/NEON-IS-avro-schemas) Git repo.  
 
 **The L0' schema for the prt source type (prt_calibrated.avsc)**:
 ```
