@@ -41,20 +41,20 @@ Context information must be populated in the database before it can be used in d
 ```
 Hi Dawn,
  
-Can you populate the troll-groundwater context and troll-surfacewater context group for the data products listed in the dp-context csv? 
-I pushed an updated csv just now. Please let me know if you have any questions or would like to meet to discuss.
+Can you populate the par-surfacewater context and par-met context group for the data products listed in the dp-context csv? Please let me know if you have any questions or would like to meet to discuss.
  
-Context: troll-groundwater
-* Source type: aquatroll200
-* Locations: HOR 301 through 308
+Context: par-surfacewater
+* Source type: pqs1
+* L0 DP ID: DP0.20042.001
+* Locations: Any HOR.VER for this DP0 ID
  
-Context group: troll-surfacewater
-* Source types: aquatroll200 and leveltroll200
-* There will only be one sensor per context group, but it is either a aquatroll200 or a leveltroll500
-* Locations: All HOR values other than 300’s 
+Context group: par-met
+* Source type: pqs1
+* L0 DP ID: DP0.00024.001
+* Locations: Each HOR.VER gets a context group (incoming and outgoing sensors are at the same HOR.VER, but different named locations)
  
 Thanks,
-Nora 
+Josh 
 
 ```
 
