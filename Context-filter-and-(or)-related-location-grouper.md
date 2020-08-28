@@ -106,7 +106,78 @@ The `related_location_group` module is actually a set of 2 or more modules. The 
 }
 ```
 
-Once saved, you'll need to update the fields in the file:
+Once created, you'll need to update the fields in the file:
 1. `[SHORT-NAME]`: At the top of the file, in the name field, you need to replace `[SHORT-NAME]` with your product's short name
 1. `[CONTEXT]`: This is the context for the data product. The context groups will all have the same context, with a unique identifier for each group added to the end. See [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms) for information on how to discover what context to use. _If you find your context is empty, you may not need to run this module. Check with Cove._
-1. `[SENSOR]`: As always, you'll need to update the inputs with your source type. 
+1. `[SENSOR]`: As always, you'll need to update the inputs with your source type.  
+
+Note that the input repo of the `[SHORT-NAME]_[SENSOR]_group_path` module may not be the output of the `date_gap_filler_linker`, but this is a logical point in the pipeline for each source type to join it together with other source types for further processing into a data product. At this point in the pipeline, any calibrations have been applied, the location is known, and any missing sensor data for the location has been filled in with an empty file. 
+
+Once you have all the pre-grouper set up for each source type, then you can use the related location grouper to bring them together into the pipeline specific to the data product. The module to do this is called `[SHORT-NAME]_related_location_group`. The pipeline spec look like this:
+
+```
+{
+  "pipeline": {
+    "name": "[SHORT-NAME]_related_location_group"
+  },
+  "transform": {
+    "image_pull_secrets": [
+      "battelleecology-quay-read-all-pull-secret"
+    ],
+    "image": "quay.io/battelleecology/related_location_group:11",
+    "cmd": [
+      "/bin/bash"
+    ],
+    "stdin": [
+      "#!/bin/bash",
+      "python3 -m related_location_group.related_location_group_main"
+    ],
+    "env": {
+      "LOG_LEVEL": "DEBUG",
+      "OUT_PATH": "/pfs/out",
+      "SOURCE_TYPE_INDEX": "3",
+      "YEAR_INDEX": "4",
+      "MONTH_INDEX": "5",
+      "DAY_INDEX": "6",
+      "GROUP_INDEX": "7",
+      "LOCATION_INDEX": "8",
+      "DATA_TYPE_INDEX": "9"
+    }
+  },
+  "input": {
+    "union": [
+      {
+        "pfs": {
+          "name": "DATA_PATH",
+          "repo": "[SHORT-NAME]_[SENSOR1]_group_path",
+          "glob": "/[SENSOR1]/*/*/*",
+          "empty_files": true
+        }
+      },
+      {
+        "pfs": {
+          "name": "DATA_PATH",
+          "repo": "[SHORT-NAME]_[SENSOR2]_group_path",
+          "glob": "/[SENSOR2]/*/*/*",
+          "empty_files": true
+        }
+      },
+      {
+        "pfs": {
+          "name": "DATA_PATH",
+          "repo": "[SHORT-NAME]_[SENSOR3]_group_path",
+          "glob": "/[SENSOR3]/*/*/*",
+          "empty_files": true
+        }
+      }
+    ]
+  },
+  "enable_stats": false,
+  "standby": true
+}
+```
+
+Once created, you'll need to update the fields in the file similarly to the `[SHORT-NAME]_[SENSOR]_location_group_path` modules. Note that the number of input repos will depend on the number of source types you are bringing together, so adjust this section accordingly.
+
+The output of this module will be re-organized so that the repository path structure is:
+/YYYY/MM/DD/CONTEXT-GROUP/SOURCE-TYPE/CFGLOC/
