@@ -70,7 +70,7 @@ pachctl create pipeline -f /Path/To/NEON-IS-data-processing/pipe/[SHORT-NAME]/[S
 ```
 
 ### Related location grouper pipeline specs
-The `related_location_group` module is actually a set of 2 or more modules. The exact number will depend on how many source types you are bringing together. There is a pre-grouper for each source type that sets up the output path for that source type. These are named `[SHORT-NAME]_[SENSOR]_location_group_path`. The pipeline specs look like this:
+In most cases, the `related_location_group` module is actually a set of 2 or more modules. The exact number will depend on how many source types you are bringing together. There is a pre-grouper for each source type that sets up the output path for that source type. These are named `[SHORT-NAME]_[SENSOR]_location_group_path`. The pipeline specs look like this:
 
 ```
 
@@ -113,7 +113,12 @@ Once created, you'll need to update the fields in the file:
 
 Note that the input repo of the `[SHORT-NAME]_[SENSOR]_group_path` module may not be the output of the `date_gap_filler_linker`, but this is a logical point in the pipeline for each source type to join it together with other source types for further processing into a data product. At this point in the pipeline, any calibrations have been applied, the location is known, and any missing sensor data for the location has been filled in with an empty file. 
 
-Once you have all the pre-grouper set up for each source type, then you can use the related location grouper to bring them together into the pipeline specific to the data product. The module to do this is called `[SHORT-NAME]_related_location_group`. The pipeline spec look like this:
+The output of this pre-grouper module will be re-organized so that the repository path structure is:
+/YYYY/MM/DD/CONTEXT-GROUP-ID/SOURCE-TYPE/CFGLOC/
+
+If you are bringing together sensors from a single source type, you're done! If you are bringing together multiple source types, you need to run the second stage of the related location grouper, so read on. 
+
+Once you have the pre-grouper set up for each source type, you'll use the related location grouper to bring all these source types together. The module to do this is called `[SHORT-NAME]_related_location_group`. The pipeline spec look like this:
 
 ```
 {
@@ -177,7 +182,5 @@ Once you have all the pre-grouper set up for each source type, then you can use 
 }
 ```
 
-Once created, you'll need to update the fields in the file similarly to the `[SHORT-NAME]_[SENSOR]_location_group_path` modules. Note that the number of input repos will depend on the number of source types you are bringing together, so adjust this section accordingly.
+Once created, you'll need to update the fields in the file similarly to the `[SHORT-NAME]_[SENSOR]_location_group_path` modules. Note that the number of input repos will equal the number of source types you are bringing together, so adjust the `input` section of the pipeline spec accordingly.
 
-The output of this module will be re-organized so that the repository path structure is:
-/YYYY/MM/DD/CONTEXT-GROUP/SOURCE-TYPE/CFGLOC/
