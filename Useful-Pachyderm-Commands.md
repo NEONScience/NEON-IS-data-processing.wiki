@@ -33,7 +33,7 @@ using `pachctl inspect pipeline <your_pipeline_name>` lets you see what happened
 _From Cove:_ Failure reasons are only printed if the docker container for your pipeline doesn't initialize. If nothing prints there look at the job logs for the pipeline.
 
 ## Handling unfinished commits
-When you try listing the context of a repo, you may see something like the following:
+Sometimes when you try listing the contents of a repo, you see something like the following:
 ```
 $pachctl list file li191r_merge_data_by_location@master
 output commit 61bbf204222546d69d463137c3b89466 not finished
