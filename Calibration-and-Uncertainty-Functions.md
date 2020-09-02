@@ -1,14 +1,26 @@
 The calibration module accepts any calibration or uncertainty function in the NEONprocIS.cal package that meets input and output requirements. Here is a list of the current calibration and uncertainty functions, and their appropriate use case(s). To determine which function(s) are appropriate for a given data product, refer to its Algorithm Theoretical Basis Document. For more information about the functions below, refer to their documentation in the NEONprocIS.cal package.
 
 ### Calibration functions
-**def.cal.conv.poly**: Applies the standard calibration polynomial to a single L0 stream using the CVALA# coefficients in the calibration file, where # indicates the polynomial degree. For example, y = CVALA0 + CVALA1*x + CVALA2*x^2 + ..., where y is the calibrated L0' output and x is the L0 stream.
+Calibration takes L0 data as input, applies any applicable calibration coefficients, and returns L0' calibrated measurements. The typical scenario applies a polynomial function to a single L0 term, with the polynomial coefficients supplied in the calibration file. Alternatives to these functions may be created and used within the calibration module, but they must accept the same inputs as any of the calibration functions listed below, even if they are unused in the function. In short, the full L0 data frame and all relevant calibration information are supplied to the functions. See the documentation for these functions to learn more. 
+
+**def.cal.conv.poly**: Applies the standard calibration polynomial to a single L0 stream using the CVALA# coefficients in the calibration file, where # indicates the polynomial degree. For example, y = CVALA0 + CVALA1x + CVALA2x^2 + ..., where y is the calibrated L0' output and x is the L0 stream.
 
 **def.cal.conv.poly.b**: This function is identical to def.cal.conv.poly, but uses the CVALB# coefficients in the calibration file. 
 
 **def.cal.conv.poly.m**: This function is identical to def.cal.conv.poly, but uses the CVALM# coefficients in the calibration file. 
 
-### Uncertainty functions
-**def.ucrt.meas.cnst**: Computes individual L0' measurement uncertainty as a constant value represented by the U_CVALA1 coefficient value in the calibration file. Uncertainty coefficient U_CVALA1 represents the combined measurement uncertainty for an individual reading. It includes the repeatability and reproducibility of the sensor and the lab DAS and ii) uncertainty of the calibration procedures and coefficients including uncertainty in the standard (truth).
+### L0' calibration uncertainty functions
+The calibration uncertainty includes the repeatability and reproducibility of the sensor and the lab DAS and the uncertainty of the calibration procedures and coefficients including uncertainty in the standard (truth). This uncertainty is described in the calibration uncertainty section of the ATBD. Alternatives to these functions may be created and used within the calibration module, but they must accept the same inputs and return the outputs in a standardized format. See any one of these functions for details.
+
+Custom uncertainty functions may output any amount of variables/columns as needed. The combined L0' uncertainty output from the calibration module will add all variables in quadrature that begin with ucrtMeas or ucrtFdas.
+
+**def.ucrt.meas.cnst**: Computes individual L0' measurement uncertainty as a constant value represented by the U_CVALA1 coefficient value in the calibration file. 
 
 **def.ucrt.meas.mult**: Similar to def.ucrt.meas.cnst, but computes individual L0' uncertainty as U_CVALA1*x, where x is the L0 data stream. 
 
+### L0' FDAS uncertainty functions
+Sensor output in voltage or resistance is typically measured by NEON's Field Data Acquisition System (FDAS, a.k.a. GRAPE). When a measurement is made by the FDAS, there is additional uncertainty in the reading due to the uncertainty in the resistance or voltage measurement itself. If this uncertainty applies, it will be indicated in the Field DAS uncertainty section of the ATBD.
+
+**def.ucrt.fdas.rstc**
+
+**def.ucrt.fdas.volt**
