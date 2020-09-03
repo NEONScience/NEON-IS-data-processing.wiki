@@ -25,6 +25,6 @@ Custom uncertainty functions may output any amount of variables/columns as neede
 ### L0' FDAS uncertainty functions
 Sensor output in voltage or resistance is typically measured by NEON's Field Data Acquisition System (FDAS, a.k.a. GRAPE). When a measurement is made by the FDAS, there is additional uncertainty in the reading due to the uncertainty in the resistance or voltage measurement itself. If this uncertainty applies, it will be indicated in the Field DAS uncertainty section of the ATBD.
 
-**def.ucrt.fdas.rstc**
+**def.ucrt.fdas.rstc**: Computes L0' uncertainty imposed by a NEON FDAS when making resistance measurements and using a polynomial calibration conversion function with CVALA coefficients.
 
-**def.ucrt.fdas.volt**
+**def.ucrt.fdas.volt**: Computes L0' uncertainty imposed by a NEON FDAS when making voltage measurements and using a polynomial calibration conversion function with CVALA coefficients.
