@@ -6,5 +6,7 @@ Paste in the .json text you wish to convert.
 
 Out pops the yaml format. When pasting the yaml format back into your text editor, make sure you pay attention to the appropriate indentations.
 
-Once saved, you may then stand up your pipeline.
+A big convenience to yaml is that you may add notes simply by beginning a comment with #.
+
+Once saved, you may then stand up your pipeline using a *.yaml file instead of a *.json.
 
