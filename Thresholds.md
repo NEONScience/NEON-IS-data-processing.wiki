@@ -9,26 +9,13 @@ We need to load the appropriate threshold information for the locations our pipe
 In short, the pipeline section listed above will set us up to perform QAQC on the data against the thresholds we load into our pipeline.
 
 ### Populating thresholds ###
-Chances are you'll need to ask CI to populate thresholds on INT for the products you're working with so that they load correctly in pachyderm. This is because the L0 terms we are using in the new processing system are likely different from the L0 terms in the current transition system. If that's the case, send an email to Dawn that reads something like this:
-```
-Hi Dawn, 
+The `threshold` repo is populated from the threshold manager on INT SOM. Chances are you'll need to edit the thresholds on INT for the products you're working with so that they can be used in the Pachyderm pipelines. This is because the current/old processing system uses L0 terms when applying QA/QC (e.g. soilPRTResistance), but in the Pachyderm processing system we use L0' terms (e.g. temp). 
 
-Can you please populate/adjust thresholds on INT for [DATA PRODUCT NAME]? Here's the mapping from the current thresholds to the new ones:
+To edit the threshold terms on INT, log into the INT SOM portal and use the Threshold Manager interface to download the applicable thresholds csv file. Edit the Term Name column, and re-upload.
 
--Current thresholds-
-L0 Data Product: DP0.00041
-Term: soilPRTResistance
+Note that the new term you enter must match the L0' term in the data files being processed in the QA/QC module. 
 
--New thresholds-
-Term: temp
-Context: soil
-
-Thanks, 
-Cove
-
-```
-
-Note that the new term and context must match the L0' term in the data files being processed, and the context should be the same as that you use in the `context_filter` module, if used.
+If your product uses context to differentiate products that are derived from the same sensor, for example soil vs. aspirated-single prts, or incoming vs. outgoing par, you'll need to first make sure those contexts are populated on INT (see the Wiki page on [Pipeline naming, contexts, and terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms). If you update the thresholds on INT _before_ the contexts are populated, no further work is needed. But if you update the thresholds _after_ the contexts have been populated, make sure to ask Dawn to rerun the context mapping on INT so your thresholds will have the appropriate context. 
 
 ### [SHORT-NAME]_threshold_filter
 
