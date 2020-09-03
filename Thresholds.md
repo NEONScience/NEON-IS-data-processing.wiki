@@ -15,7 +15,7 @@ To edit the threshold terms on INT, log into the INT SOM portal and use the Thre
 
 Note that the new term you enter must match the L0' term in the data files being processed in the QA/QC module. 
 
-If your product uses context to differentiate products that are derived from the same sensor, for example soil vs. aspirated-single prts, or incoming vs. outgoing par, you'll need to first make sure those contexts are populated on INT (see the Wiki page on [Pipeline naming, contexts, and terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms). If you update the thresholds on INT _before_ the contexts are populated, no further work is needed. But if you update the thresholds _after_ the contexts have been populated, make sure to ask Dawn to rerun the context mapping on INT so your thresholds will have the appropriate context. 
+If your product uses context to differentiate products that are derived from the same source type, for example soil vs. aspirated-single prts, or incoming vs. outgoing par, you'll need to first make sure those contexts are populated on INT (see the Wiki page on [Pipeline naming, contexts, and terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms). If you update the thresholds on INT _before_ the contexts are populated, no further work is needed. But if you update the thresholds _after_ the contexts have been populated, make sure to ask Dawn to rerun the context mapping on INT so your thresholds will have the appropriate context. 
 
 ### [SHORT-NAME]_threshold_filter
 
