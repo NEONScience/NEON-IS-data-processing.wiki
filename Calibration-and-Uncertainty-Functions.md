@@ -10,7 +10,7 @@ Calibration takes L0 data as input, applies any applicable calibration coefficie
 **def.cal.conv.poly.m**: This function is identical to def.cal.conv.poly, but uses the CVALM# coefficients in the calibration file. 
 
 ### L0' calibration uncertainty functions
-The calibration uncertainty includes the repeatability and reproducibility of the sensor and the lab DAS and the uncertainty of the calibration procedures and coefficients including uncertainty in the standard (truth). This uncertainty is described in the calibration uncertainty section of the ATBD. Alternatives to these functions may be created and used within the calibration module, but they must accept the same inputs and return the outputs in a standardized format. See any one of these functions for details.
+The calibration uncertainty includes the repeatability and reproducibility of the sensor and the lab DAS and the uncertainty of the calibration procedures and coefficients including uncertainty in the standard (truth). This uncertainty is described in the calibration uncertainty section of the ATBD. Alternatives to these functions may be created and used within the calibration module, but they must accept the same inputs and return the outputs in a standardized format. Custom uncertainty functions may output any amount of variables/columns as needed, but the variable naming is important. Any variables in the output data frame that begin with 'ucrtMeas' or 'ucrtFdas' will be added in quadrature to represent the combined L0' uncertainty. See any one of these functions below for more details.
 
 **def.ucrt.meas.cnst**: Computes individual L0' measurement uncertainty as a constant value represented by the U_CVALA1 coefficient value in the calibration file. 
 
@@ -20,10 +20,8 @@ The calibration uncertainty includes the repeatability and reproducibility of th
 
 **def.ucrt.wq.do.conc**: Individual L0' measurement uncertainty for dissolved oxygen (DO) concentration (mg/L) as part of the water quality data product
 
-Custom uncertainty functions may output any amount of variables/columns as needed. The combined L0' uncertainty output from the calibration module will add all variables in quadrature that begin with ucrtMeas or ucrtFdas.
-
 ### L0' FDAS uncertainty functions
-Sensor output in voltage or resistance is typically measured by NEON's Field Data Acquisition System (FDAS, a.k.a. GRAPE). When a measurement is made by the FDAS, there is additional uncertainty in the reading due to the uncertainty in the resistance or voltage measurement itself. If this uncertainty applies, it will be indicated in the Field DAS uncertainty section of the ATBD.
+Sensor output in voltage or resistance is typically measured by NEON's Field Data Acquisition System (FDAS, a.k.a. GRAPE). When a measurement is made by the FDAS, there is additional uncertainty in the reading due to the uncertainty in the resistance or voltage measurement itself. If this uncertainty applies, it will be indicated in the Field DAS uncertainty section of the ATBD. Alternatives to these functions may be created and used within the calibration module, but they must accept the same inputs and return the outputs in a standardized format. Custom uncertainty functions may output any amount of variables/columns as needed, but the variable naming is important. Any variables in the output data frame that begin with 'ucrtMeas' or 'ucrtFdas' will be added in quadrature to represent the combined L0' uncertainty. See any one of these functions below for more details.
 
 **def.ucrt.fdas.rstc**: Computes L0' uncertainty imposed by a NEON FDAS when making resistance measurements and using a polynomial calibration conversion function with CVALA coefficients.
 
