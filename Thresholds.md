@@ -8,6 +8,28 @@ We need to load the appropriate threshold information for the locations our pipe
 
 In short, the pipeline section listed above will set us up to perform QAQC on the data against the thresholds we load into our pipeline.
 
+### Populating thresholds ###
+Chances are you'll need to ask CI to populate thresholds on INT for the products you're working with so that they load correctly in pachyderm. This is because the L0 terms we are using in the new processing system are likely different from the L0 terms in the current transition system. If that's the case, send an email to Dawn that reads something like this:
+```
+Hi Dawn, 
+
+Can you please populate thresholds on INT for [DATA PRODUCT]? Here's the mapping from the current thresholds to the new ones:
+
+-Current thresholds-
+L0 Data Product: DP0.00041
+Term: soilPRTResistance
+
+-New thresholds-
+Term: temp
+Context: soil
+
+Thanks, 
+Cove
+
+```
+
+Note that the new term and context must match the L0' term in the data files being processed, and the context should be the same as that you use in the `context_filter` module, if used.
+
 ### [SHORT-NAME]_threshold_filter
 
 Like [the other `_filter` modules](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Standing-up-the-repo-filters), this module produces a repo of only threshold files as it's output. 
