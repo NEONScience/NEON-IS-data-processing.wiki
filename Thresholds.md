@@ -13,7 +13,7 @@ Chances are you'll need to ask CI to populate thresholds on INT for the products
 ```
 Hi Dawn, 
 
-Can you please populate thresholds on INT for [DATA PRODUCT]? Here's the mapping from the current thresholds to the new ones:
+Can you please populate/adjust thresholds on INT for [DATA PRODUCT NAME]? Here's the mapping from the current thresholds to the new ones:
 
 -Current thresholds-
 L0 Data Product: DP0.00041
