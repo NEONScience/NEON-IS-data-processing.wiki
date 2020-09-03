@@ -33,7 +33,11 @@ using `pachctl inspect pipeline <your_pipeline_name>` lets you see what happened
 _From Cove:_ Failure reasons are only printed if the docker container for your pipeline doesn't initialize. If nothing prints there look at the job logs for the pipeline.
 
 ## Reprocessing a pipeline without having to reload the file for the pipeline spec
+For pipeline specs in json format:
 ```pachctl extract pipeline [pipeline_name] -o json | pachctl update pipeline --reprocess```
+
+For pipeline specs in yaml format:
+```pachctl extract pipeline [pipeline_name] -o yaml | pachctl update pipeline --reprocess```
 
 ## Handling unfinished commits
 _Because this is a bigger issue, the notes have been moved to [their own wiki page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Handling-unfinished-commits)_
