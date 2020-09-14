@@ -5,11 +5,15 @@ _Stuff may be wrong, if it is correct it!_
 The first pipeline will usually be the data_calibration_group pipeline.  Below are the steps to ensure that all appropriate data files are copied to correct locations and how to set up your `[SENSOR]_data_calibration_group pipeline`.
 
 ### Make sure you’re on Pachd2 in the pachyderm config file:  
+Option 1: Manually edit the config file:
 1. In the terminal: `vi ~/.pachyderm/config.json`  
 1. Type `i`  
 1. Change the **active_context** field to **pachd2**   
 1. Hit ESC  
 1. Type `:wq`  
+
+Option 2: Enter the following command in the terminal
+1. `pachctl config set active-context pachd2`
 
 ### Get calibration raw data and applicable calibration data from pachd2 and move it over to SOM Server
 This needs to be distinct to your applicable sensor-type, e.g., HMP155, PQS1, etc. here we use `pqs1` in the examples.  
