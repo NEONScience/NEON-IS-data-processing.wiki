@@ -1,3 +1,15 @@
+## Change between pachd1/pachd2/pachd3 environments ##
+Option 1: Manually edit the config file:
+1. In the terminal: `vi ~/.pachyderm/config.json`  
+1. Type `i`  
+1. Change the **active_context** field to **pachd2** (or whatever is appropriate)  
+1. Hit ESC  
+1. Type `:wq`  
+
+Option 2: Enter the following command in the terminal (change pachd2 to whatever is appropriate)
+1. `pachctl config set active-context pachd2`
+
+
 ## Show only your jobs/pipeline/repos
 You can pipe the jobs/pipeline/repos output thru grep, like so: 
 
