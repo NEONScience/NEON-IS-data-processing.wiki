@@ -16,6 +16,7 @@ Pipelines are made of the following components, called in order:
 1. `[SENSOR]_data_calibration_linker` (fed by `[SENSOR]_data_calibration_group_path` and `[SENSOR]_data_calibration_group`)
 1. `[SENSOR]_calibration_filter `
 1. `[SENSOR]_calibration_conversion`
+1. `[SENSOR]_calibrated_location_group_path`
 1. `[SENSOR]_calibrated_location_group`
 1. `[SENSOR]_location_filter`
 1. `[SENSOR]_structure_repo_by_location`
