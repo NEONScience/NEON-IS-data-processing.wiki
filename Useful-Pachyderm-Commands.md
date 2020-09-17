@@ -51,6 +51,9 @@ For pipeline specs in json format:
 For pipeline specs in yaml format:
 ```pachctl extract pipeline [pipeline_name] -o yaml | pachctl update pipeline --reprocess```
 
+To save the current pipeline to a file (instead of reloading it):
+```pachctl extract pipeline [pipeline_name] -o json > [/path/to/new/file.json]``` 
+
 ## Handling unfinished commits
 _Because this is a bigger issue, the notes have been moved to [their own wiki page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Handling-unfinished-commits)_
 
