@@ -309,7 +309,7 @@ If you're next step is to create the date_gap_filler, please follow the informat
       * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_date_gap_filler_linker.json`
 6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.  Follow the same `list file` command shown in Step 9, but edit the command to include the date_gap_filler_linker file
 
-### **STEP 13: Create Your Context Filter **
+### **STEP 13: Create Your Context Filter (or related location grouper)**
 
 Please follow the directions outlined [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Context-filter-and-(or)-related-location-grouper) to create your context filter
 
