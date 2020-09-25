@@ -1,6 +1,3 @@
-# Notes taken as SCI gets up to speed on pachyderm. 
-_Stuff may be wrong, if it is correct it!_
-
 ## STARTING A DATA PIPELINE IN PACHYDERM:
 The first pipeline will usually be the data_calibration_group pipeline.  Below are the steps to ensure that all appropriate data files are copied to correct locations and how to set up your `[SENSOR]_data_calibration_group pipeline`.
 
