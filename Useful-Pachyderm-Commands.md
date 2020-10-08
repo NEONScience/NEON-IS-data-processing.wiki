@@ -57,6 +57,14 @@ To save the current pipeline to a file (instead of reloading it):
 ## Handling unfinished commits
 _Because this is a bigger issue, the notes have been moved to [their own wiki page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Handling-unfinished-commits)_
 
+## Putting all pipelines on standby ##
+NOTE: Only works for pipelines with json pipeline specs. Does not work for yaml.
+```
+for pipe in $(pachctl list pipeline --raw | jq -r '.| select(.state=="PIPELINE_RUNNING")|.pipeline.name'); do
+echo "Putting pipeline $pipe on standby"
+pachctl extract pipeline $pipe -o json | jq -r '.standby = true' | pachctl update pipeline
+done
+```
 
 ## Deleting pipelines and repos indiscriminately (DON'T DO THIS)
 Pachyderm, and common sense, really want you to delete repos 'backwards' from the end of the pipeline to the start. However, you may need to wholesale delete a middle repo. Use the `--force` switch:  
