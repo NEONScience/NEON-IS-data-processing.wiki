@@ -58,7 +58,6 @@ To save the current pipeline to a file (instead of reloading it):
 _Because this is a bigger issue, the notes have been moved to [their own wiki page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Handling-unfinished-commits)_
 
 ## Putting all pipelines on standby ##
-NOTE: Only works for pipelines with json pipeline specs. Does not work for yaml.
 ```
 for pipe in $(pachctl list pipeline --raw | jq -r '.| select(.state=="PIPELINE_RUNNING")|.pipeline.name'); do
 echo "Putting pipeline $pipe on standby"
@@ -66,8 +65,7 @@ pachctl extract pipeline $pipe -o json | jq -r '.standby = true' | pachctl updat
 done
 ```
 
-## Deleting pipelines and repos indiscriminately (DON'T DO THIS)
-Pachyderm, and common sense, really want you to delete repos 'backwards' from the end of the pipeline to the start. However, you may need to wholesale delete a middle repo. Use the `--force` switch:  
-`pachctl delete pipeline [pipeline_name] --force`
+## Deleting pipelines and repos indiscriminately (NEVER DO THIS)
+Pachyderm, and common sense, really want you to delete repos 'backwards' from the end of the pipeline to the start. However, you may want to circumvent this and wholesale delete a middle repo using the `--force` switch.
 
-This will immediately delete the pipeline, even if there are other pipelines dependent on it. **DON'T DO THIS**. Not only will this break downstream piplines/repos, but a bunch of provenance errors will be created and may not be able to be fixed without wiping away the entire pipeline. I promise, you'll regret it using the --force option.
+This will immediately delete the pipeline, even if there are other pipelines dependent on it. **DON'T DO THIS**. Not only will this break downstream pipelines/repos, but a bunch of provenance errors will be created and may not be able to be fixed without wiping away the entire pipeline. I promise, you'll regret it using the --force option.
