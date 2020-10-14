@@ -15,7 +15,7 @@ This will typically involve having CI (probably Ross) create a new threshold on 
 
 Once your new threshold is created, you'll want to populate it. Log into the INT SOM portal and use the Threshold Manager interface to download the old threshold csv file. Change the old term name to the new L0' term name throughout the spreadsheet, save it, and upload it to the Threshold Manager. You may need to delete the soft range thresholds for this to work.
 
-If your product uses context to differentiate products that are derived from the same source type, for example soil vs. aspirated-single prts, or incoming vs. outgoing par, you'll need to make sure those contexts are attached to the thresholds on INT (see the Wiki page on [Pipeline naming, contexts, and terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms). If you update the thresholds on INT _before_ the contexts are created by CI, no further work is needed. But if you update the thresholds _after_ the contexts have been created, make sure to ask Dawn to rerun the context mapping on INT so your thresholds will have the appropriate context. 
+If your product uses context to differentiate products that are derived from the same source type, for example soil vs. aspirated-single prts, or incoming vs. outgoing par, you'll need to make sure those contexts are attached to the thresholds on INT (see the Wiki page on [Pipeline naming, contexts, and terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms). Contact Dawn to run the context mapping on INT for the threshold term(s) and context(s) you are using. 
 
 ### [SHORT-NAME]_threshold_filter
 
