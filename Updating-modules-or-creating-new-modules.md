@@ -1,7 +1,45 @@
 # UNDER CONSTRUCTION #
 
 ## Updating a NEONprocIS package ##
-As part of creating new products, you may need to add to or modify the functions in the NEONprocIS family of packages (NEONprocIS.base, NEONprocIS.cal, etc.), or create your own package! If so, to test your work you'll need to (re)package and (re)install them in Rstudio. There's a handy script to do just this.
+As part of creating new products, you may need to add to or modify the functions in the NEONprocIS family of packages (NEONprocIS.base, NEONprocIS.cal, etc.), or create your own package! If so, to test your work you'll need to (re)package and (re)install the affected package in Rstudio. There's a handy script to do just this in [/utilities/R_coding/flow.pack.is.proc.R](https://github.com/NEONScience/NEON-IS-data-processing/tree/master/utilities/R_coding). Edit the working directory (`DirWrk00`) to point to the root of your local NEON-IS-data-processing repo, select the package to update in the `namePack` variable, and run the code. This will repackage and reload the package in your local library. Once you verify the output and are ready push your changes into production (i.e. create a pull request to master), be sure to increment the package version in the DESCRIPTION file in the root directory of the package. 
+
+See the section on Unit Testing below for creating or updating unit tests for the package.
+
+## Add dependency management ##
+To ensure that your code is accompanied by the same package versions you created it with, we use the renv package for R to record the packages and their versions used in the code and to build them into a docker image. When you finish creating/editing the code for a module or NEONprocIS package, run the [/utilities/R_coding/renv.init.rstr.R](https://github.com/NEONScience/NEON-IS-data-processing/tree/master/utilities/R_coding) script. All you need to do before running it is to edit `dirWork` to point to the parent folder of the package or module (flow script) you created/edited. Running the code will create or edit the renv.lock file in the parent directory, which is the catalog of all the dependencies.
+
+To build the docker image for your package/module with dependencies in the renv.lock file, add the following to your dockerfile (which should be in the same directory) before the lines that copy in your module workflow script or install your R package (see the dockerfile for any R-based package or module in this Git repo for a full example).
+
+```
+COPY ./renv.lock /renv.lock
+RUN R -e 'renv::restore(lockfile="/renv.lock")'
+```
+
+## Creating or updating a docker image ##
+In order to deploy your code in Pachyderm it needs to be packaged into a docker image. The recipe for creating the docker image is specified in the dockerfile, which should be located in the main folder of your module or package. The basic system dependencies for all R modules in this Git repo are included in the neon-is-base-r image, which includes the NEONpackIS.base package. This means that if you build your image on top of the neon-is-base-r image, the NEONprocIS.base package and all its dependencies are already installed. If you're curious, this dockerfile is located at /pack/NEONprocIS.base/. Every other NEONprocIS.___ package builds off of the neon-is-base-r image. This allows their (and your) dockerfiles to be much simpler. If you are creating a dockerfile for the first time, work off of the dockerfile for an existing package or module already in Git (except NEONprocIS.base). Chances are you'll just have to replace a few obvious components to make it work for your package or module.
+
+Once you create (modify) a package or module, you need to build (rebuild) the docker image, tag it with a new version, and push it up to quay.io. On the development server, first log in to quay.io with your credentials (typically need to do this once and never again):
+```
+$ docker login quay.io
+```
+
+Then build the image:
+```
+docker build --no-cache -t <image name> </path/to/folder/with/dockerfile/in/it>
+``` 
+
+Now tag the image with a new version. If this is the first time the image is built, tag it with v0.0.1. If it's a new version of an existing image, increment the current tag found on quay.io by 1 (e.g. increment v0.0.1 to v0.0.2):
+```
+docker tag <image name> quay.io/battelleecology/<image name>:<tag>
+```
+Note - you MUST increment the tag if the current tag has been deployed in Pachyderm. If you overwrite the current tag with a different/updated image, Pachyderm will always the first image it downloaded with that tag (to retain provenance).
+
+Finally, push the original or new tag to quay.io:
+```
+docker push quay.io/battelleecology/<image name>:<tag>
+```
+
+After you've pushed your new image tag to quay.io, update all the pipeline specs that use this image (even if you didn't create them). The Find In Files utility in Rstudio is very helpful to find and update them all.
 
 ## Unit Testing ##
 Any time you create or edit a function, unit tests for that function need to be created or run to ensure the output conforms to expectations. CI (Mija or Visala) will help you create unit tests, or make updates to unit tests if the new output is expected to differ from previous output. A tutorial for creating and running unit tests in R is in the [CI Wiki](https://wiki.eco.neoninternal.org/display/ci/Unit+Testing+in+R%3A+testthat+Library).
