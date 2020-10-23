@@ -1,5 +1,3 @@
-# UNDER CONSTRUCTION #
-
 ## Updating a NEONprocIS package ##
 As part of creating new products, you may need to add to or modify the functions in the NEONprocIS family of packages (NEONprocIS.base, NEONprocIS.cal, etc.), or create your own package! If so, to test your work you'll need to (re)package and (re)install the affected package in Rstudio. There's a handy script to do just this in [/utilities/R_coding/flow.pack.is.proc.R](https://github.com/NEONScience/NEON-IS-data-processing/tree/master/utilities/R_coding). Edit the working directory (`DirWrk00`) to point to the root of your local NEON-IS-data-processing repo, select the package to update in the `namePack` variable, and run the code. This will repackage and reload the package in your local library. Once you verify the output and are ready push your changes into production (i.e. create a pull request to master), be sure to increment the package version in the DESCRIPTION file in the root directory of the package. 
 
