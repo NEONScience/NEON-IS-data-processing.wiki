@@ -1,4 +1,3 @@
-# **BUILDING AN ENTIRE PACHYDERM PIPELINE**
 
 ### **STEP 0: Create your import_trigger file**
 
