@@ -34,7 +34,7 @@ ID                               PIPELINE                  STARTED       DURATIO
 ```
 
 copy the job ID, and use it in the following:
-`pachctl logs --job==<YOUR-JOB-ID-FROM-ABOVE>`
+`pachctl logs --job=<YOUR-JOB-ID-FROM-ABOVE>`
 
 If nothing prints nothing was logged. This could mean things are fine, or you didn't do `"standby":false,`.
 
