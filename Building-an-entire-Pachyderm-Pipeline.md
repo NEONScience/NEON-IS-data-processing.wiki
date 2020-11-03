@@ -1,5 +1,15 @@
 # **BUILDING AN ENTIRE PACHYDERM PIPELINE**
 
+### **STEP 0: Create your import_trigger file**
+
+We want to test our pipelines on a subset of data.  To do this we need to create an import_trigger_[SENSOR] repo. 
+1.  Open RStudio
+2.  In the Files window navigate to `/scratch/pfs/`
+3.  Select the _New Folder_ icon and create a new folder called `import_trigger_[SENSOR]` where [SENSOR] is your specific sensor, e.g., 'pqs1', 'li191r' etc.
+4.  After creating the new folder, navigate to the existing prt import trigger repo: `/scratch/pfs/import_trigger_prt`
+5.  You should see a subdirectory named [YEAR], i.e., _2019_.  Click the checkbox next to this subdirectory
+6.  Click on the small gear icon labeled `more` in the same window and select `copy to` and select the path of your newly made repository (see 3 above).  Hit Save.
+
 ### **STEP 1: Get Applicable Data Files**
 
 Before you can start building a pipeline you need data! Below are the steps to ensure that all appropriate data files are copied to correct locations.
