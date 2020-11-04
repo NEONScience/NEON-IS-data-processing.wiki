@@ -44,6 +44,12 @@ If nothing prints nothing was logged. This could mean things are fine, or you di
 using `pachctl inspect pipeline <your_pipeline_name>` lets you see what happened in your pipeline, how it was configured, and sometimes why it failed.  
 _From Cove:_ Failure reasons are only printed if the docker container for your pipeline doesn't initialize. If nothing prints there look at the job logs for the pipeline.
 
+## Reprocessing a pipeline (nominal) 
+```pachctl update pipeline --reprocess -f  ~[PATH TO FILE]``` 
+
+Example: 
+```pachctl update pipeline --reprocess -f  ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_merge_data_by_location.json``` 
+
 ## Reprocessing a pipeline without having to reload the file for the pipeline spec
 For pipeline specs in json format:
 ```pachctl extract pipeline [pipeline_name] -o json | pachctl update pipeline --reprocess```
