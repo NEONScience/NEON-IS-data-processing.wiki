@@ -18,6 +18,20 @@ pachctl list pipeline|grep "SENSOR"
 ```
 
 
+## Standing up a whole DAG ##
+Rob Markel wrote a python script to stand up an entire DAG, assuming you've created all the pipeline specs. In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
+```
+cd ~/R/NEON-IS-data-processing/utilities
+``` 
+
+From there, run the following:
+```
+python3 dag.create_dag  –spec_dir=<path to “pipe” directory of NEON-IS-data-processing> –end_node_spec=<path to the last pipeline spec in the DAG>
+```
+
+If a DAG is complicated it may require more than one pass, but it does not cause any issue to run the script more than once.
+
+
 ## Look at logs
 
 Logs will only be written out for pipelines that have the standby option set to false in the pipeline's JSON file (`"standby":false,`). Change this value from `true` as needed, the update your pipeline with:  
@@ -72,20 +86,6 @@ echo "Putting pipeline $pipe on standby"
 pachctl extract pipeline $pipe -o json | jq -r '.standby = true' | pachctl update pipeline
 done
 ```
-
-## Standing up a whole DAG ##
-Rob Markel wrote a python script to stand up an entire DAG, assuming you've created all the pipeline specs. In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
-```
-cd ~/R/NEON-IS-data-processing/utilities
-``` 
-
-From there, run the following:
-```
-python3 dag.create_dag  –spec_dir=<path to “pipe” directory of NEON-IS-data-processing> –end_node_spec=<path to the last pipeline spec in the DAG>
-```
-
-If a DAG is complicated it may require more than one pass, but it does not cause any issue to run the script more than once.
-
 
 ## Deleting pipelines and repos indiscriminately (NEVER DO THIS)
 Pachyderm, and common sense, really want you to delete repos 'backwards' from the end of the pipeline to the start. However, you may want to circumvent this and wholesale delete a middle repo using the `--force` switch.
