@@ -10,7 +10,7 @@ You will only either use the `context_filter` module or the `related_location_gr
 
 ## Prerequisites
 
-`[SENSOR]_date_gap_filler_linker` feeds the `[SHORT-NAME]_context_filter` module or the 'related_location_group` modules, so make sure that is set up. `[SENSOR]_date_gap_filler_linker` comes after `[SENSOR]_date_gap_filler`, see [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/So,-You've-Made-it-to-%5BSENSOR%5D_date_gap_filler) to see how to set that up.
+`[SENSOR]_date_gap_filler_linker` feeds the `[SHORT-NAME]_context_filter` module or the `related_location_group` modules, so make sure that is set up. `[SENSOR]_date_gap_filler_linker` comes after `[SENSOR]_date_gap_filler`, see [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/So,-You've-Made-it-to-%5BSENSOR%5D_date_gap_filler) to see how to set that up.
 
 ## The pipeline spec
 Beginning with these modules, we'll switch away from the source type/sensor name in the pipeline modules, and move to referring to the data product being made. As with the source type, we need to use a controlled name for the data product going forward. See [this page](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Pipeline-naming,-contexts,-and-terms) for information.
