@@ -26,6 +26,8 @@ Logs will only be written out for pipelines that have the standby option set to 
 Once your pipeline has started running (or has finished/failed), list the jobs for the pipeline:
 `pachctl list job --pipeline=<insert_pipeline_name>`
 
+Example: `pachctl list job --pipeline=par-surfacewater_context_filter`
+
 Which will produce something like:
 ```
 ID                               PIPELINE                  STARTED       DURATION  RESTART PROGRESS  DL UL STATE   
