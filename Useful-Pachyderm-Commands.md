@@ -10,14 +10,6 @@ Option 2: Enter the following command in the terminal (change pachd2 to whatever
 1. `pachctl config set active-context pachd2`
 
 
-## Show only your jobs/pipeline/repos
-You can pipe the jobs/pipeline/repos output thru grep, like so: 
-
-```
-pachctl list pipeline|grep "SENSOR"
-```
-
-
 ## Standing up a whole DAG ##
 Rob Markel wrote a python script to stand up an entire DAG, assuming you've created all the pipeline specs. In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
 ```
@@ -30,6 +22,14 @@ python3 dag.create_dag  –spec_dir=<path to “pipe” directory of NEON-IS-dat
 ```
 
 If a DAG is complicated it may require more than one pass, but it does not cause any issue to run the script more than once.
+
+
+## Show only your jobs/pipeline/repos
+You can pipe the jobs/pipeline/repos output thru grep, like so: 
+
+```
+pachctl list pipeline|grep "SENSOR"
+```
 
 
 ## Look at logs
