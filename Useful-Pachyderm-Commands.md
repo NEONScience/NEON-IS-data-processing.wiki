@@ -11,7 +11,7 @@ Option 2: Enter the following command in the terminal (change pachd2 to whatever
 
 
 ## Standing up a whole DAG ##
-Rob Markel wrote a python script to stand up almost an entire DAG, assuming you've created all the pipeline specs and the `data_source` pipelines have been set up (data_source_[SENSOR]_site and data_source_[SENSOR]_linkmerge). In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
+Rob Markel wrote a python script to stand up almost an entire DAG, assuming you've created all the pipeline specs and the `data_source` pipelines have been set up (data_source_<SENSOR>_site and data_source_<SENSOR>_linkmerge). In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
 ```
 cd ~/R/NEON-IS-data-processing/utilities
 ``` 
