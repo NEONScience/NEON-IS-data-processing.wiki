@@ -11,7 +11,7 @@ Option 2: Enter the following command in the terminal (change pachd2 to whatever
 
 
 ## Standing up a whole DAG ##
-Rob Markel wrote a python script to stand up almost an entire DAG, assuming you've created all the pipeline specs and the `data_source` pipelines have been set up (data_source_<SENSOR>_site and data_source_<SENSOR>_linkmerge). In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
+Rob Markel wrote a python script to stand up almost an entire DAG, assuming you've created all the pipeline specs and the `data_source` pipelines have been set up (`data_source_<SENSOR>_site` and `data_source_<SENSOR>_linkmerge`). In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
 ```
 cd ~/R/NEON-IS-data-processing/utilities
 ``` 
@@ -28,7 +28,7 @@ python3 -B -m dag.create_dag --spec_dir=/home/NEON/csturtevant/R/NEON-IS-data-pr
 
 If a DAG is complicated you may get some “Pipeline not found” messages in the output when the script runs. You can run the script repeatedly until these disappear. It does not cause any issue to run the script more than once.
 
-If you are working on the som development server, all the python packages needed in order to run the script are already installed. No need to read further. If not, you'll need python3 installed, and then you'll need to install dependency packages. Navigate to the utilities/dag folder of your local NEON-IS-data-processing Git repo. Then:
+If you are working on the som development server, all the python packages needed in order to run the script are already installed. No need to read further. If not, you'll need python3 installed. Once you've done that you'll need to install dependency packages. To do so, navigate to the utilities/dag folder of your local NEON-IS-data-processing Git repo. Then:
 ```
 sudo pip install -r requirements.txt
 sudo python3 -m pip install graphviz
