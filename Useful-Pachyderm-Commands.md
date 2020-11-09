@@ -18,7 +18,7 @@ cd ~/R/NEON-IS-data-processing/utilities
 
 From there, run the following:
 ```
-python3 -B -m dag.create_dag  –-spec_dir=<path to the folder where the pipeline specs are> –-end_node_spec=<path to the last pipeline spec in the DAG> 
+python3 -B -m dag.create_dag  --spec_dir=<path to the folder where the pipeline specs are> --end_node_spec=<path to the last pipeline spec in the DAG> 
 ```
 
 For example:
