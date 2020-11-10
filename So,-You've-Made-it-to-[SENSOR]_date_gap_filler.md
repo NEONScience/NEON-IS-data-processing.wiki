@@ -190,8 +190,6 @@ for(file in dir(paste0(pfsDir,"/empty_files/li191r/"), recursive=T, full.names=T
     appendName="_uncertaintyData"
   }else if(newDir=="uncertainty_coef"){
     appendName="_uncertaintyCoef"
-  }else if(newDir=="location"){
-    appendName="_location"
   }else{
     appendName=""
   }
