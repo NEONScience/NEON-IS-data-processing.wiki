@@ -43,6 +43,18 @@ pachctl list pipeline|grep "SENSOR"
 ```
 
 
+## Look at what your pipeline is doing
+
+Using `pachctl inspect pipeline <your_pipeline_name>` lets you see the status of your pipeline, how it was configured, and sometimes why it failed.  
+Failure reasons are only printed if the docker container for your pipeline doesn't initialize. This is usually the case if you specified an image in your pipeline spec that doesn't exist, so check the spelling and image version. If everything looks fine, or the reason for failure is not apparent, check out the job logs for the pipeline.
+
+The following command lists the recent jobs for all pipelines:
+```
+pachctl list job
+```
+
+If you see a failure for your pipeline, first look to see if an upstream pipeline failed. This will automatically cause failure for all downstream pipelines. Let's assume that your pipeline is where the problem started, or maybe it was successful but you still want to see what happened in the code when the job ran. Take note of the job ID for your pipeline and see the section below to look at the logs for that job. 
+
 ## Look at logs
 
 Logs will only be written out for pipelines that have the standby option set to false in the pipeline's JSON file (`"standby":false,`). Change this value from `true` as needed, the update your pipeline with:  
@@ -67,9 +79,6 @@ If nothing prints nothing was logged. This could mean things are fine, or you di
 
 **REMEMBER!**: Set standby to true after you are done!
 
-## Look at what your pipeline is doing
-using `pachctl inspect pipeline <your_pipeline_name>` lets you see what happened in your pipeline, how it was configured, and sometimes why it failed.  
-_From Cove:_ Failure reasons are only printed if the docker container for your pipeline doesn't initialize. If nothing prints there look at the job logs for the pipeline.
 
 ## Reprocessing a pipeline (nominal) 
 ```pachctl update pipeline --reprocess -f  ~[PATH TO FILE]``` 
