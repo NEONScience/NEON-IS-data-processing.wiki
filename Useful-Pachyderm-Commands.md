@@ -30,7 +30,7 @@ Note that the paths you put into the arguments must be absolute paths (don't use
 
 If you are working on the som development server, all the python packages needed in order to run the script are already installed. No need to read further. If not, you'll need python3 installed. Once you've done that you'll need to install dependency packages. To do so, navigate to the utilities/dag folder of your local NEON-IS-data-processing Git repo. Then:
 ```
-sudo pip install -r requirements.txt
+sudo pip3 install -r requirements.txt
 sudo python3 -m pip install graphviz
 ```
 
