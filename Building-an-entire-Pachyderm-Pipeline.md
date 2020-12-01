@@ -187,7 +187,7 @@ By this point your Avro Schema files are created and put into the pachyderm envi
       * `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_calibration_connversion.json`
 
 
-### **STEP 6.9: Create Your Calibrated Location Group Path Pipeline: (if appropriate)**
+### **STEP 6.9 (if appropriate): Create Your Calibrated Location Group Path Pipeline: **
 **Using RStudio**
 
 1. Open the prt_calibrated_location_group_path.json file from _~/R/NEON-IS-data-processing/pipe/prt_
@@ -204,10 +204,10 @@ e.g. instead of `PATH_INDICES: 3, 7, 4, 5, 6, 8`, it should be `PATH_INDICES: 3,
 
 **Using MobaXTerm**
 
-5. Create the pipeline in MobaXterm:
+6. Create the pipeline in MobaXterm:
    * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_calibrated_location_group_path.json `
       * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/tchain/tchain_calibrated_location_group_path.json`
-6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.
+7. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.
    * `pachctl list file [SENSOR]_calibrated_location_group_path@master:/**`
       * EXAMPLE: `pachctl list file tchain_calibrated_location_group_path@master:/tchain/**`
 
