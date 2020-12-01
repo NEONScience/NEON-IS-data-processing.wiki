@@ -186,6 +186,31 @@ By this point your Avro Schema files are created and put into the pachyderm envi
    * `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/[SENSOR] /[SENSOR]_calibration_filter.json`
       * `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/pqs1/pqs1_calibration_connversion.json`
 
+
+### **STEP 6.9: Create Your Calibrated Location Group Path Pipeline: (if appropriate)**
+**Using RStudio**
+
+1. Open the prt_calibrated_location_group_path.json file from _~/R/NEON-IS-data-processing/pipe/prt_
+2. Save the file to your sensor’s directory, e.g., _NEON-IS-data-processing/pipe/[SENSOR]/[SENSOR]_calibrated_location_group_path.json_
+3. Change the denoted fields to match the following:
+   * “name”:  `“[SENSOR]_calibrated_location_group_path”`
+   * Make sure the glob pattern in the first “pfs” section contains: `"/[SENSOR]/*/*/*"`
+   * The “repo” field under CALIBRATED_PATH Field should have: `“[SENSOR]_calibrated_location_group_path”`
+   * The “glob” pattern of the “location_asset” should have: `“/[SENSOR]/(*)”`
+4. Ensure the PATH_INDICES: follows the appropriate format. An example path is `/pfs/out/tchain/2019/01/10/37322/data/tchain_37322_2019-01-10.parquet `
+ Note that if a pipeline is stood up, but the output does not include .parquet in file names, then you likely need to add one more path index.
+e.g. instead of `PATH_INDICES: 3, 7, 4, 5, 6, 8`, it should be `PATH_INDICES: 3, 7, 4, 5, 6, 8, 9` for the above example.
+5. Save the file
+
+**Using MobaXTerm**
+
+5. Create the pipeline in MobaXterm:
+   * `pachctl create pipeline -f [PATH-TO-GIT-REPO]/[SENSOR]_calibrated_location_group_path.json `
+      * EXAMPLE: `pachctl create pipeline -f ~/R/NEON-IS-data-processing/pipe/tchain/tchain_calibrated_location_group_path.json`
+6. Check to make sure data were outputted to the file. You should see data within the repository, i.e., the file size should not be empty.
+   * `pachctl list file [SENSOR]_calibrated_location_group_path@master:/**`
+      * EXAMPLE: `pachctl list file tchain_calibrated_location_group_path@master:/tchain/**`
+
 ### **STEP 7: Create Your Calibrated Location Group Pipeline:**
 
 Essentially, you’re going to repeat some of the steps from above, but with a new pipeline.
