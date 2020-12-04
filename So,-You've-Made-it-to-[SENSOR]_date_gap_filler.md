@@ -42,8 +42,9 @@ NAME                            TYPE SIZE
 ```
 
 These are the files we want to copy. Below are the commands executed for ptb330a to copy: 
-   1. Switch to pachd2 by the command
-    pachctl config set active-context pachd2 
+   # Switch to pachd2 by the command
+pachctl config set active-context pachd2 
+ 
    2. Verify location_active_dates/ptb330a.  If you do not see your schema, ptb330a in this example, contact CI dev
     pachctl list file location_active_dates@master:/
    3. Copy from pachd2 to SOM
