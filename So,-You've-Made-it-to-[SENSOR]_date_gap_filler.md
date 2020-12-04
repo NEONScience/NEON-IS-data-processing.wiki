@@ -47,15 +47,23 @@ These are the files we want to copy. Below are the commands executed for ptb330a
  # Switch to pachd2 by the command
 pachctl config set active-context pachd2 
 ```
-   2. Verify location_active_dates/ptb330a.  If you do not see your schema, ptb330a in this example, contact CI dev
+```
+ # Verify location_active_dates/ptb330a.  If you do not see your schema, ptb330a in this example, contact CI dev
     pachctl list file location_active_dates@master:/
-   3. Copy from pachd2 to SOM
+```
+```
+ # Copy from pachd2 to SOM
     pachctl get file -r  location_active_dates@master:/ptb330a/2020/ -o /scratch/pfs/location_active_dates/ptb330a/2020/
-   4. After copying the files to SOM, keep some in 2020/01/ and remove the rest with rm -rf command
-   5. Switch back to pachd1 by the command
+```
+```
+ # After copying the files to SOM, keep some in 2020/01/ and remove the rest with rm -rf command
+   Switch back to pachd1 by the command
     pachctl config set active-context pachd1
-   6. Copy from SOM to pachd1
+```
+```
+ # Copy from SOM to pachd1
     pachctl put file -r location_active_dates@master:/ptb330a/2020/ -f /scratch/pfs/location_active_dates/ptb330a/2020/
+```
 
 Moving specific files can be scripted in R (see below).
 
