@@ -41,7 +41,20 @@ NAME                            TYPE SIZE
 /li191r/2019/01/01/CFGLOC113584 dir  1.537MiB 
 ```
 
-These are the files we want to copy. Frankly, doing this via the terminal is a pain. Moving specific files can be scripted in R (see below).
+These are the files we want to copy. Below are the commands executed for ptb330a to copy: 
+   # Switch to pachd2 by the command
+    pachctl config set active-context pachd2 
+   # Verify location_active_dates/ptb330a.  If you do not see your schema, ptb330a in this example, contact CI dev
+    pachctl list file location_active_dates@master:/
+   # Copy from pachd2 to SOM
+    pachctl get file -r  location_active_dates@master:/ptb330a/2020/ -o /scratch/pfs/location_active_dates/ptb330a/2020/
+   # After copying the files to SOM, keep some in 2020/01/ and remove the rest with rm -rf command
+   # Switch back to pachd1 by the command
+    pachctl config set active-context pachd1
+   # Copy from SOM to pachd1
+    pachctl put file -r location_active_dates@master:/ptb330a/2020/ -f /scratch/pfs/location_active_dates/ptb330a/2020/
+
+Moving specific files can be scripted in R (see below).
 
 First, you want to get the functions listed [here](https://github.com/NEONScience/NEON-IS-data-processing/wiki/Useful-R-functions-to-work-in-Pachyderm) into your R environment.
 
