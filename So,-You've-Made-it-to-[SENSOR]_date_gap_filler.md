@@ -57,7 +57,7 @@ pachctl get file -r  location_active_dates@master:/ptb330a/2020/ -o /scratch/pfs
 ```
 ```
 # After copying the files to SOM, keep some in 2020/01/ and remove the rest with rm -rf command
-  Switch back to pachd1 by the command
+# Switch back to pachd1 by the command
 pachctl config set active-context pachd1
 ```
 ```
