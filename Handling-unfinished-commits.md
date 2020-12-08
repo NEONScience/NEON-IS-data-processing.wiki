@@ -9,7 +9,7 @@ This means there is at least 1 unfinished commit. This can often be because a jo
 
 The first thing you should do is check the jobs that are running to see if you can explain the unfinished commit(s). If you’re actually waiting for a job to finish, you can always look backward in the commit history by using the ^ operator and putting a number after it to indicate how many commits you want to look backward to a commit that is finished. For example: 
 ```
-pachctl list file prt_merge_data_by_location@master^13
+pachctl list commit prt_merge_data_by_location@master^13
 ```
 This looks at the state of the repo 13 commits prior to the head commit. 
 
