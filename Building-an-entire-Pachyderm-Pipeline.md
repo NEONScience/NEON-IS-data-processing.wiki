@@ -352,3 +352,9 @@ Please follow the directions outlined [here](https://github.com/NEONScience/NEON
 
 TO BE CONTINUED...
 
+### **STEP XX:** Plausibility QAQC
+Ensure the following:
+- Read ATBD and confirm which plausibility tests are to be applied
+- If a non-standard set (e.g. tchain omits persistence), create a new flags_plausibility_[SENSOR].avsc in the [NEON-IS-avro-schemas/dp0p/ repo](https://github.com/NEONScience/NEON-IS-avro-schemas/tree/master/dp0p)
+* To figure out what columns you need to include in the schema, omit the `FileSchmQf` parameter in the `[SENSOR]_qaqc_plausibility.yaml` pipeline spec. Run the module and take a look at one of the flags' output files. That will give you the column order taht you need to create in the schema except in the schema you’ll rename the columns to the term names you actually want instead of the defaults. You can also check out the instructions in flow.qaqc.plau.R.
+
