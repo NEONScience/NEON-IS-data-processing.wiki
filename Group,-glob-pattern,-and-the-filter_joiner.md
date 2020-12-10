@@ -31,4 +31,4 @@ env:
             join_indices: [7]
 ```
 
-Make sure that your glob pattern mimics what is really in your repo. In the above example, `/pfs/STATISTICS_PATH/prt/` is followed by four sub-directories, then `/data`, then everything else after that denoted as `/**`. Those four `/*/*/*/*` represent year, month, day, and cfgloc. Suppose you had some other directory between `/cfgloc` and `/data`, such as a `/context`. You must make sure that the `/context` component is appropriately reflected, e.g. `/pfs/STATISTICS_PATH/prt/*/*/*/*/data/**`
+Make sure that your glob pattern mimics what is really in your repo. In the above example, `/pfs/STATISTICS_PATH/prt/` is followed by four sub-directories, then `/data`, then everything else after that denoted as `/**`. Those four `/*/*/*/*` represent year, month, day, and cfgloc. Suppose you had some other directory between `/cfgloc` and `/data`, such as a `/context`. You must make sure that the `/context` component is appropriately reflected, e.g. `/pfs/STATISTICS_PATH/prt/*/*/*/*/*/data/**`
