@@ -45,6 +45,7 @@ After you've pushed your new image tag to quay.io, update all the pipeline specs
 If you've updated an image version that is used in a lot of pipelines, a 2-stage process can a) update all pipeline specs in the Git repo with the new image and b) update all the corresponding pipelines in pachyderm.
 
 1. Update all pipeline specs in the Git repo with the new image
+
 In your terminal window, navigate to your local instance of the NEON-IS-data-processing Git repo, and specifically to the utilities folder. For example:
 
 ```
