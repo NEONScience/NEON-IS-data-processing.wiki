@@ -64,14 +64,16 @@ python3 -B -m pipeline.image_update --spec_path=/home/NEON/csturtevant/R/NEON-IS
 
 2. Update the corresponding pipelines in pachyderm with the new image:
 ```
-python3 -B -m pipeline.pipeline_update --spec_path=<path to the folder where the pipeline specs are (all child folders will be searched)> --image=<full name of new image (must match what's in the pipeline specs)>
+python3 -B -m pipeline.pipeline_update --spec_path=<path to the folder where the pipeline specs are (all child folders will be searched)> --image=<full name of new image (must match what's in the pipeline specs)> --reprocess=<(optional) TRUE to reprocess the pipelines>
 ```
 For example:
 ```
-python3 -B -m pipeline.pipeline_update --spec_path=/home/NEON/csturtevant/R/NEON-IS-data-processing/pipe/ --image=quay.io/battelleecology/neon-is-cal-conv-r:v0.0.43
+python3 -B -m pipeline.pipeline_update --spec_path=/home/NEON/csturtevant/R/NEON-IS-data-processing/pipe/ --image=quay.io/battelleecology/neon-is-cal-conv-r:v0.0.43 --reprocess=TRUE
 ```
 
-Note that the paths you put into the arguments must be absolute paths (don't use e.g. ~/R/...). If you are working on the som development server, all the python packages needed in order to run the script are already installed. If not, you'll need python3 and the ruamel_yaml package installed. 
+Note that the paths you put into the arguments must be absolute paths (don't use e.g. ~/R/...). For updating the pipelines in pachyderm with the new image, you probably don't need to reprocess them unless you want to test that the new image works. 
+
+If you are working on the som development server, all the python packages needed in order to run the script are already installed. If not, you'll need python3 and the ruamel_yaml package installed. 
 
 ## Unit Testing ##
 Any time you create or edit a function, unit tests for that function need to be created or run to ensure the output conforms to expectations. CI (Mija or Visala) will help you create unit tests, or make updates to unit tests if the new output is expected to differ from previous output. A tutorial for creating and running unit tests in R is in the [CI Wiki](https://wiki.eco.neoninternal.org/display/ci/Unit+Testing+in+R%3A+testthat+Library).
