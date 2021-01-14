@@ -6,6 +6,7 @@ This wiki covers the initial standup of an IS data processing pipeline in Pachyd
 
 
 ## Pipeline structure
+![Model Pipeline Structure](https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0)
 
 Pipelines are made of the following components, called in order:
 
