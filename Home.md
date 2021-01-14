@@ -2,7 +2,7 @@ Welcome to the NEON-IS-data-processing wiki!
 
 # How to use this wiki
 
-This wiki covers the initial standup of an IS data processing pipeline in Pachyderm. Throughout the wiki, `[SENSOR]` is used as a placeholder for a sensor name in the bash/Python/R code, synonymous with 'source type' used throughout this Wiki. Before running a command or script replace `[SENSOR]` with the name of your sensor/source type. 
+This wiki covers the standup of an IS data processing pipeline in Pachyderm. Throughout the wiki, `[SENSOR]` is used as a placeholder for a sensor name in the bash/Python/R code, synonymous with 'source type' used throughout this Wiki. Before running a command or script replace `[SENSOR]` with the name of your sensor/source type. 
 
 
 ## Pipeline structure
