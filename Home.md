@@ -2,11 +2,13 @@ Welcome to the NEON-IS-data-processing wiki!
 
 # How to use this wiki
 
-This wiki covers the initial standup of an IS data processing pipeline in Pachyderm. Throughout the wiki, `[SENSOR]` is used as a placeholder for a sensor name in the bash/Python/R code; before running a command or script replace `[SENSOR]` with the name of your sensor. 
+This wiki covers the initial standup of an IS data processing pipeline in Pachyderm. Throughout the wiki, `[SENSOR]` is used as a placeholder for a sensor name in the bash/Python/R code, synonymous with 'source type' used throughout this Wiki. Before running a command or script replace `[SENSOR]` with the name of your sensor/source type. 
 
 
 ## Pipeline structure
-![Model Pipeline Structure](https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0)
+This [diagram](https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0) shows a model product pipeline (DAG), with descriptions of the components and workflow. 
+
+Every product pipeline starts with the processing of a source type (e.g. prt) to perform things like calibration of the sensor, which occurs regardless of the data products that use the data from that source type. At some point the processing will become specific to a data product and the pipeline for a source type will split off into individual data products (e.g. soil temperature and single-aspirated air temperature). This example is shown in the diagram linked above. 
 
 Pipelines are made of the following components, called in order:
 
