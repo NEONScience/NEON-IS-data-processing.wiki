@@ -6,7 +6,7 @@ This wiki covers the standup of an IS data processing pipeline in Pachyderm. Thr
 
 
 ## Pipeline structure
-This <a href="https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0" target="_blank">diagram</a> shows a model product pipeline (DAG), with descriptions of the components and workflow, including naming convention for individual repositories and modules. 
+This <a href="https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0" target="_blank" rel="noopener noreferrer">diagram</a> shows a model product pipeline (DAG), with descriptions of the components and workflow, including naming convention for individual repositories and modules. 
 
 ## Pre-requisities
 To streamline product creation, you should set a few things up at the start...
