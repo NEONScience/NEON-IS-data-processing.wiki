@@ -11,6 +11,9 @@ This <a href="https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=
 ## Workflow for product creation
 1. Review the ATBD for the product and create the DAG (processing workflow). 
 1. [Generate L0 test data in Pachyderm](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.1-Generate-L0-test-data-in-Pachyderm)
+1. Populate the calibration repo for your source types (if applicable) - make request to CI
+1. [Determine and create location properties (contexts, context groups, data rate)](https://github.com/NEONScience/NEON-IS-data-processing/wiki/4.1-Populating-properties-of-named-locations-in-Pachyderm)
+1. Populate the location_asset and location_active_dates repo for your source types - make request to CI
 
 
 
