@@ -5,11 +5,13 @@ Welcome to the NEON-IS-data-processing wiki!
 This wiki covers the standup of an IS data processing pipeline in Pachyderm. Throughout the wiki, `[SENSOR]` is used as a placeholder for a sensor name in the bash/Python/R code, synonymous with `source type` used throughout this Wiki. Before running a command or script replace `[SENSOR]` with the name of your sensor/source type. 
 
 
-## Pipeline structure
-This <a href="https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0" target="_blank" rel="noopener noreferrer">diagram</a> shows a model product pipeline (DAG), with descriptions of the components and workflow, including naming convention for individual repositories and modules. 
+## Pipeline structure & processing workflow
+This <a href="https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0" target="_blank" rel="noopener noreferrer">diagram</a> shows a model product DAG (directed acyclic graph) that depicts the processing workflow, with descriptions of the components. The naming convention for individual repositories and processing modules (pipelines) is shown in red text below the descriptions. The DAGs for many products will look very similar to this, but the exact components and workflow may vary according to the details of the product.
 
-## Pre-requisities
-To streamline product creation, you should set a few things up at the start...
+## Workflow for product creation
+1. Review the ATBD for the product and create the DAG (processing workflow). 
+1. [Generate L0 test data in Pachyderm](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.1-Generate-L0-test-data-in-Pachyderm)
+
 
 
 ## Useful Links
