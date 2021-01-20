@@ -4,7 +4,14 @@ Welcome to the NEON-IS-data-processing wiki!
 
 This wiki covers the standup of an IS data processing pipeline in Pachyderm. Throughout the wiki, `[SENSOR]` and `[SOURCE_TYPE]` are synonymous and are used as a placeholder for a sensor name in the bash/Python/R code. Before running a command or script replace `[SENSOR]` or `[SOURCE_TYPE]` with the name of your sensor/source type. 
 
-## Workflow for product creation
+
+The numbers at the beginning of each Wiki section are organized as follows:
+1. General concepts
+2. Details and how-to info for particular modules or series of modules in the pipeline
+3. Module development
+4. Technical tips
+
+# Workflow for product creation
 1. Review the ATBD for the product and create the [DAG](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-structure,-pipeline-naming-and-terms) (processing workflow). 
 1. [Generate L0 test data in Pachyderm](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.1-Generate-L0-data-in-Pachyderm)
 1. Populate the calibration repo for your source types (if applicable) - make request to CI (Rob)
