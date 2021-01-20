@@ -6,10 +6,10 @@ This wiki covers the standup of an IS data processing pipeline in Pachyderm. Thr
 
 
 The numbers at the beginning of each Wiki section are organized as follows:
-1. General concepts
-2. Details and how-to info for particular modules or series of modules in the pipeline
-3. Module development
-4. Technical tips
+* 1 - General concepts
+* 2 - Details and how-to info for particular modules or series of modules in the pipeline
+* 3 - Module development
+* 9 - Technical tips
 
 # Workflow for product creation
 1. Review the ATBD for the product and create the [DAG](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-structure,-pipeline-naming-and-terms) (processing workflow). 
