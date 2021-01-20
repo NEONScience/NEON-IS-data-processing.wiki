@@ -4,12 +4,8 @@ Welcome to the NEON-IS-data-processing wiki!
 
 This wiki covers the standup of an IS data processing pipeline in Pachyderm. Throughout the wiki, `[SENSOR]` and `[SOURCE_TYPE]` are synonymous and are used as a placeholder for a sensor name in the bash/Python/R code. Before running a command or script replace `[SENSOR]` or `[SOURCE_TYPE]` with the name of your sensor/source type. 
 
-
-## Pipeline structure & processing workflow
-This <a href="https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0" target="_blank" rel="noopener noreferrer">diagram</a> shows a model product DAG (directed acyclic graph) that depicts a typical processing workflow for a product in Pachyderm, with descriptions of the components. The naming convention for individual repositories and processing modules (pipelines) is shown in red text below the descriptions. The DAGs for many products will look very similar to this, but the exact components and workflow may vary according to the details of the product.
-
 ## Workflow for product creation
-1. Review the ATBD for the product and create the DAG (processing workflow). 
+1. Review the ATBD for the product and create the [DAG](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-structure,-pipeline-naming-and-terms) (processing workflow). 
 1. [Generate L0 test data in Pachyderm](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.1-Generate-L0-data-in-Pachyderm)
 1. Populate the calibration repo for your source types (if applicable) - make request to CI (Rob)
 1. [Determine and create location properties (contexts, context groups, data rate, active dates)](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.3-Populating-properties-of-named-locations-in-Pachyderm)
