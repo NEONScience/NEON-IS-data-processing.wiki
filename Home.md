@@ -14,6 +14,8 @@ This <a href="https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=
 1. Populate the calibration repo for your source types (if applicable) - make request to CI (Rob)
 1. [Determine and create location properties (contexts, context groups, data rate, active dates)](https://github.com/NEONScience/NEON-IS-data-processing/wiki/4.1-Populating-properties-of-named-locations-in-Pachyderm)
 1. Populate the location_asset and location_active_dates repo for your source types - make request to CI (Rob)
+1. Create pipeline specs and stand them up through the `SOURCE_TYPE`_date_gap_filler_linker module (see [model DAG](https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0)). It's best to use the specs for a product with a similar DAG as templates. Be sure to adjust the inputs/parameters for the module according to specifics of your DAG and the details in the ATBD. See Wiki article on [Pipeline naming and terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-naming-and-terms) for details on pipeline naming and file schemas you will likely need to create during this step and beyond.
+1. Create new thresholds with applicable contexts for your product. See...
 
 
 
