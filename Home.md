@@ -12,7 +12,7 @@ The numbers at the beginning of each Wiki section are organized as follows:
 * 9 - Technical tips
 
 # Workflow for product creation
-1. Review the ATBD for the product and create the [DAG](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-structure,-pipeline-naming-and-terms) (processing workflow). 
+1. Review the ATBD for the product and create the [DAG](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-&-repo-structure,-pipeline-naming,-terms) (processing workflow). 
 1. [Generate L0 test data in Pachyderm](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.1-Generate-L0-data-in-Pachyderm)
 1. Populate the calibration repo for your source types (if applicable) - make request to CI (Rob)
 1. [Determine and create location properties (contexts, context groups, data rate, active dates)](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.3-Populating-properties-of-named-locations-in-Pachyderm)
