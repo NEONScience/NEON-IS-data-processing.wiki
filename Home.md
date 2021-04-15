@@ -9,6 +9,7 @@ The numbers at the beginning of each Wiki section are organized as follows:
 * 1 - General concepts
 * 2 - Details and how-to info for particular modules or series of modules in the pipeline
 * 3 - Module development
+* 4 - Validating L1 output
 * 9 - Technical tips
 
 # Workflow for product creation
