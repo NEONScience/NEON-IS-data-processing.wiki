@@ -21,7 +21,7 @@ The numbers at the beginning of each Wiki section are organized as follows:
 1. Create pipeline specs and stand them up through the context filter or related location grouper module (see [model DAG](https://www.dropbox.com/s/mug9bkycl5oh72s/Model%20Pipeline.png?dl=0)). It's best to use the specs for a product with a similar DAG as templates. Be sure to adjust the inputs/parameters for the module according to specifics of your DAG and the details in the ATBD. See Wiki article on [Pipeline naming and terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-naming-and-terms) for details on pipeline naming and file schemas you will likely need to create during this step and beyond. For modules created by science (green coloring in the model DAG), there is extensive documentation in the header of the code for each module. The pipeline spec for the module indicates the name of the script that the module runs, which can be found in the /flow folder of this Git repo. There are also several pages in this Wiki that provide additional details for some of the more complex modules.
 1. [Populate thresholds](https://github.com/NEONScience/NEON-IS-data-processing/wiki/2.6-Thresholds) for your product. 
 1. Stand up the data-product-specific portion of your pipeline, all the way through to L1 data. Again, reference the ATBD and your DAG for the modules to deploy as well as inputs/parameters to specify in the associated pipeline specs (for which documentation is found in the code). 
-1. Compare the L1 output from Pachyderm to portal data. *More on this topic coming soon.*
+1. [Compare the L1 output from Pachyderm to portal data.](https://github.com/NEONScience/NEON-IS-data-processing/wiki/4.0-Validating-L1-output)
 
 
 
