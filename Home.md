@@ -6,7 +6,8 @@ This wiki covers the standup of an IS data processing pipeline in Pachyderm. Thr
 
 
 The numbers at the beginning of each Wiki section are organized as follows:
-* 1 - General concepts
+* 0 - Github repository organization & best practices
+* 1 - General concepts for processing pipelines
 * 2 - Details and how-to info for particular modules or series of modules in the pipeline
 * 3 - Module development
 * 4 - Validating L1 output
