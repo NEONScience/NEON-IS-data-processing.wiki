@@ -16,7 +16,7 @@ This Git repo is organized as follows:
     * Unit tests for the package functions.
     * Dockerfile for the package, used to build a Docker image with the package and all its dependencies installed.
 
-* **/pipe**   Contains specifications for deploying data product pipelines (i.e. the sequence of processing modules that creates each data product) in Pachyderm. One folder per continuous DAG section, named for either the source type or data product (see Wiki section on [1.0 Pipeline & repo structure, pipeline naming, terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-&-repo-structure,-pipeline-naming,-terms). Each folder contains all the pipeline specifications that make up the DAG section.
+* **/pipe**   Contains specification files for deploying data product pipelines (i.e. the sequence of processing modules that creates each data product) in Pachyderm. One folder per continuous DAG section, named for either the source type or data product (see Wiki section on [1.0 Pipeline & repo structure, pipeline naming, terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-&-repo-structure,-pipeline-naming,-terms). Each folder contains all the pipeline specifications that make up the DAG section.
 
 * **/utilities**   Handy utilities to support data product creation in Pachyderm, such as standing up whole DAG sections, copying data to/from Pachyderm, etc. Loosely organized by functionality.
 
@@ -34,16 +34,16 @@ There are no strict naming conventions enforced in this Git repo. However, best 
 ### Naming convention for code 
 Use a prefix that indicates the type of code. Current prefixes include:
 * def: a definition function that provides base functionality that could be applied in different scenarios
-* wrap: a wrapper function that applies one or more definition functions for a particular scenario
+* wrap: a wrapper function that applies one or more definition functions for a particular use case. 
 * flow: a workflow script. This is typically the code for a particular processing module deployed in Pachyderm, applying wrapper and/or definition functions to process all the data that is provided to it.
 
 For code, the recommended delimiter between terms is a period (e.g. flow.cal.conv.R). 
 
 ### Naming convention for docker images
-For docker images, the recommended delimiter is a dash, with a prefix `neon-is-` followed by the name of the main workflow script that it houses, with a suffix for the programming language. For example, the main workflow script for the calibration conversion module is the R script flow.cal.conv.R. Its associated docker image is neon-is-cal-conv-r. 
+For docker images, the recommended delimiter is a dash, with a prefix `neon-is-` followed by the name of the main workflow script that it houses, followed by a suffix for the programming language (e.g. `-r`). For example, the main workflow script for the calibration conversion module is the R script flow.cal.conv.R, and its associated docker image is neon-is-cal-conv-r. 
 
 ### Naming convention for pipelines
-For pipeline specifications, name the file the same as the pipeline name. The recommended delimiter is an underscore. For example, the pipeline for performing calibration conversion for prt sensors is called prt_calibration_conversion. It's associated pipeline specification file is called prt_calibration_conversion.json. Pipeline names tend to deviate from the 2-4 character abbreviations for terms in favor of more human readable names, although the names are used consistently across pipelines. See the Wiki page on [1.0 Pipeline & repo structure, pipeline naming, terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-&-repo-structure,-pipeline-naming,-terms#pipeline-naming) for more guidelines on pipeline naming.
+For pipeline specifications, name the file the same as the pipeline name. The recommended delimiter is an underscore. For example, the pipeline for performing calibration conversion for prt sensors is called prt_calibration_conversion. It's associated pipeline specification file is called prt_calibration_conversion.json. Pipeline names tend to deviate from the 2-4 character abbreviations in favor of more human readable names, although the names are used consistently across pipelines. See the Wiki page on [1.0 Pipeline & repo structure, pipeline naming, terms](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-&-repo-structure,-pipeline-naming,-terms#pipeline-naming) for more guidelines on pipeline naming.
 
 ## Documentation
 All workflow scripts and functions should contain a header that lists the title, authors, description, inputs, outputs, relevant references, and a changelog. The standard Roxygen header for R functions provides a great template.
