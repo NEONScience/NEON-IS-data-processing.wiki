@@ -24,9 +24,10 @@ The numbers at the beginning of each Wiki section are organized as follows:
 1. Stand up the data-product-specific portion of your pipeline, all the way through to L1 data. Again, reference the ATBD and your DAG for the modules to deploy as well as inputs/parameters to specify in the associated pipeline specs (for which documentation is found in the code). 
 1. [Compare the L1 output from Pachyderm to portal data.](https://github.com/NEONScience/NEON-IS-data-processing/wiki/4.0-Validating-L1-output)
 
+# Terminology
+* **source type**: The type of device or sensor from which the data derives. The name of each source type is controlled by the Engineering team.
 
-
-## Useful Links
+# Useful Links
 
 - [DAGs](https://wiki.eco.neoninternal.org/display/ci/repo+structure+ideas)
 - [WebEx Meeting Recordings](https://neoninc.sharepoint.com/:f:/r/sites/isumbrellaipt/Shared%20Documents/IS_Pipeline_Pachyderm/Training_WebEx_Videos?csf=1&web=1&e=JAxbhA)
