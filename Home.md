@@ -13,6 +13,9 @@ The numbers at the beginning of each Wiki section are organized as follows:
 * 4 - Validating L1 output
 * 9 - Technical tips
 
+# Terminology
+* **source type**: The type of device or sensor from which the data derives. The name of each source type is controlled by the Engineering team.
+
 # Workflow for product creation
 1. Review the ATBD for the product and create the [DAG](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.0-Pipeline-&-repo-structure,-pipeline-naming,-terms) (processing workflow). 
 1. [Generate L0 test data in Pachyderm](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.1-Generate-L0-data-in-Pachyderm)
@@ -24,9 +27,7 @@ The numbers at the beginning of each Wiki section are organized as follows:
 1. Stand up the data-product-specific portion of your pipeline, all the way through to L1 data. Again, reference the ATBD and your DAG for the modules to deploy as well as inputs/parameters to specify in the associated pipeline specs (for which documentation is found in the code). 
 1. [Compare the L1 output from Pachyderm to portal data.](https://github.com/NEONScience/NEON-IS-data-processing/wiki/4.0-Validating-L1-output)
 
-
-
-## Useful Links
+# Useful Links
 
 - [DAGs](https://wiki.eco.neoninternal.org/display/ci/repo+structure+ideas)
 - [WebEx Meeting Recordings](https://neoninc.sharepoint.com/:f:/r/sites/isumbrellaipt/Shared%20Documents/IS_Pipeline_Pachyderm/Training_WebEx_Videos?csf=1&web=1&e=JAxbhA)
