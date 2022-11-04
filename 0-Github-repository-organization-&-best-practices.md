@@ -10,6 +10,8 @@ This Git repo is organized as follows:
 
 * **/modules**   Contains the contents for each cyber-infrastucture processing module. These are processing modules that perform database and repository structuring operations operations common to all pipelines, such as data and metadata loading, repo grouping and filtering, etc. The folder structure is very similar to /flow (and perhaps will be combined with /flow in the future).
 
+* **/modules_combined**   Contains the dockerfiles for combined modules in which two or more modules from the /flow and/or /modules directories have been merged into a single module in Pachyderm. The underlying code base of the modules is the same, they are simply placed into the same docker image so they can be run sequentially in the same Pachderm pipeline for performance reasons. 
+
 * **/pack**   Contains packages that provide common functionality across modules. One folder per package. Each folder contains:
     * Functions in the package.     
     * Package metadata, including version, license information, and any other documentation specific to the package (e.g. NAMESPACE & DESCRIPTION files for R packages, internal data, manual pages for functions, dependency documentation etc.)
