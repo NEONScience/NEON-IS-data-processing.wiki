@@ -11,7 +11,10 @@
 # Useful Links
 
 - [Product DAGs](https://wiki.eco.neoninternal.org/display/ci/repo+structure+ideas)
-- [NEON-IS-avro-schemas git repo]() > holds avro schemas for L0' and higher data files as well as empty file templates for use in the pipelines
+- [Engineering/avro-schemas](https://github.battelleecology.org/Engineering/avro-schemas/tree/develop/schemas) Git repo
+> Holds avro schemas for L0 data 
+- [NEON-IS-avro-schemas git repo](https://github.com/NEONScience/NEON-IS-avro-schemas) 
+> Holds avro schemas for L0' and higher data files as well as empty file templates for use in the pipelines
 - [SOM Data Product Manager](http://prod-as-web-1.ci.neoninternal.org:8080/web/somportal/data-product-manager)
 > If the link does not deliver you to the Data Product Manager, you'll need access. Put in a serviceNow ticket requesting access.
 - [Terms Database](https://den-prodshiny-1.ci.neoninternal.org/workbook-checker-app/)
