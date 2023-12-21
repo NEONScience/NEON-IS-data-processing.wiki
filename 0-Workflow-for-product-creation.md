@@ -9,8 +9,7 @@
 1. [Populate thresholds](https://github.com/NEONScience/NEON-IS-data-processing/wiki/1.5-Populating-Thresholds) for your product. 
 1. Stand up the data-product-specific portion of your pipeline, all the way through to L1 data. Again, reference the ATBD and your DAG for the modules to deploy as well as inputs/parameters to specify in the associated pipeline specs (for which documentation is found in the code). Use the pipeline specs of another data product as template and adjust inputs and processing parameters as appropriate.
 1. [Compare the L1 output from Pachyderm to Airflow transitions](https://github.com/NEONScience/NEON-IS-data-processing/wiki/4.1-Validating-L1-output)
-1. Bump to operational mode and publish to INT portal
-1. Release and deploy to production
+1. Follow the [Release and deployment process](https://github.com/NEONScience/NEON-IS-data-processing/wiki/4.0-Release-and-deployment-process) in order to publish to the NEON Data Portal
 
 # Useful Links (some are internal-only)
 
